@@ -9,6 +9,8 @@
     <link rel="icon" type="image/png" href="icon.png">
     
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="nm-login.css">
+    <script src="nm-login.js"></script>
     <title>มหาเฮง 99 - Ultimate Pro V20 (Fixed Save & Size)</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Charmonman:wght@400;700&family=Fahkwang:wght@400;600;700&family=Itim&family=Kanit:wght@300;400;600;900&family=KoHo:wght@400;600;700&family=Mali:wght@400;600;700&family=Pattaya&family=Prompt:wght@400;600;900&family=Sriracha&display=swap" rel="stylesheet">
@@ -30,6 +32,12 @@
         /* Login Screen */
         #login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; padding: 20px; box-sizing: border-box; }
         #login-screen::-webkit-scrollbar { display: none; }
+        #login-screen.nm-auth .login-card { display: flex; flex-direction: column; }
+        #login-screen.nm-auth .feature-list, #login-screen.nm-auth .contact-box { order: 6; margin-top: 18px; text-align: left; }
+        #login-screen.nm-auth .nm-swap { order: 5; }
+        #login-screen.nm-auth :is(.feature-list, .contact-box) { background: var(--nm-bg); border: 0; border-radius: 18px; box-shadow: inset 4px 4px 9px var(--nm-lo), inset -4px -4px 9px var(--nm-hi); color: var(--nm-ink); }
+        #login-screen.nm-auth #login-msg { order: 4; }
+        #login-screen.nm-auth .mh-small { font-size: 0.85rem; margin-top: 12px; }
         .login-card { background: white; width: 100%; max-width: 450px; padding: 30px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); text-align: center; }
         .app-logo { font-size: 3rem; margin-bottom: 10px; display: block; }
         .app-title { font-size: 2rem; font-weight: 900; background: linear-gradient(45deg, #FF6B6B, #4D96FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; }
@@ -700,9 +708,9 @@
 
 <div id="login-screen">
     <div class="login-card">
-        <span class="app-logo">🎰</span>
-        <div class="app-title">มหาเฮง 999</div>
-        <div style="font-size:0.9rem; color:#888; margin-bottom:15px;">ระบบจัดการหวยออนไลน์ครบวงจร</div>
+        <span class="app-logo nm-hide">🎰</span>
+        <div class="app-title nm-hide">มหาเฮง 999</div>
+        <div class="nm-hide" style="font-size:0.9rem; color:#888; margin-bottom:15px;">ระบบจัดการหวยออนไลน์ครบวงจร</div>
         <div id="trial-info" class="trial-status" style="display:none;"></div>
         
         <div class="feature-list">
@@ -724,16 +732,25 @@
             💙FB: Rachan Taksin
         </div>
         <div id="authBox">
-            <div style="font-size:0.85rem; color:#666; margin-bottom:8px;">เข้าสู่ระบบด้วยอีเมลเดียวกับ <b>DarkChat</b> / สมุดบ้าน</div>
-            <form onsubmit="event.preventDefault(); doLogin();">
+            <div style="font-size:0.85rem; color:#666; margin-bottom:8px;">ใช้อีเมลและรหัสผ่านเดียวกับ <b>DarkChat</b> / สมุดบ้าน</div>
+            <form id="mhLoginForm" onsubmit="event.preventDefault(); doLogin();">
                 <input type="email" id="loginEmail" class="login-input" placeholder="อีเมล" autocomplete="username">
                 <div style="position:relative;">
                     <input type="password" id="loginPass" class="login-input" placeholder="รหัสผ่าน" autocomplete="current-password" style="padding-right:50px;">
                     <span onclick="togglePw()" style="position:absolute; right:14px; top:50%; transform:translateY(-60%); cursor:pointer; font-size:1.2rem;">👁️</span>
                 </div>
                 <button id="btnLogin" type="submit" class="btn-main btn-login">เข้าสู่ระบบ</button>
+                <div class="mh-small"><a href="https://bossrachun9696-stack.github.io/darkchat/" target="_blank" rel="noopener">ลืมรหัสผ่าน? กู้คืนที่ DarkChat</a></div>
             </form>
-            <div style="font-size:0.8rem; color:#888; margin-top:8px;">ยังไม่มีบัญชี / ลืมรหัสผ่าน? สมัครหรือกู้คืนได้ที่ <a href="https://bossrachun9696-stack.github.io/darkchat/" target="_blank" rel="noopener" style="color:#8400db; font-weight:bold;">DarkChat</a><br>🎁 ทดลองใช้ฟรีได้ที่ DarkChat > 🧩 ส่วนขยาย</div>
+            <form id="mhSignupForm" hidden onsubmit="event.preventDefault(); doSignup();">
+                <input type="text" id="suName" class="login-input" placeholder="ชื่อผู้ใช้" autocomplete="username" maxlength="24">
+                <input type="email" id="suEmail" class="login-input" placeholder="อีเมล" autocomplete="email">
+                <input type="password" id="suPass" class="login-input" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" autocomplete="new-password">
+                <input type="password" id="suPass2" class="login-input" placeholder="ยืนยันรหัสผ่าน" autocomplete="new-password">
+                <input type="text" id="suRec" class="login-input" placeholder="รหัสกู้คืน (อย่างน้อย 6 ตัว)" title="ไว้ใช้ตอนลืมรหัสผ่าน ใช้ร่วมกับ DarkChat" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
+                <button id="btnSignup" type="submit" class="btn-main btn-login">สมัครสมาชิก</button>
+            </form>
+            <div style="font-size:0.8rem; color:#888; margin-top:12px;">🎁 ทดลองใช้ฟรีได้ที่ DarkChat > 🧩 ส่วนขยาย</div>
         </div>
         <div id="gateBox" style="display:none;">
             <div id="gateMsg" style="line-height:1.7; margin-bottom:12px;"></div>
@@ -1401,6 +1418,42 @@ function toggleDisplayMode() {
             await afterLogin();
         } catch (e) { loginMsg.innerText = thaiErr(e); }
         finally { btn.disabled = false; btn.innerText = "เข้าสู่ระบบ"; }
+    }
+    function showMhForm(which) {
+        const su = which === "signup";
+        document.getElementById("mhSignupForm").hidden = !su;
+        document.getElementById("mhLoginForm").hidden = su;
+        loginMsg.innerText = ""; loginMsg.style.color = "red";
+    }
+    async function doSignup() {
+        const v = (id) => document.getElementById(id).value;
+        const name = v("suName").trim(), email = v("suEmail").trim().toLowerCase(), pw = v("suPass"), rec = v("suRec").trim();
+        const say = (t, ok) => { loginMsg.style.color = ok ? "#1d6b3a" : "red"; loginMsg.innerText = t; };
+        if (DEMO) return say("โหมดทดลองสมัครไม่ได้");
+        if (!name) return say("ใส่ชื่อผู้ใช้");
+        if (!/^\S+@\S+\.\S+$/.test(email)) return say("ใส่อีเมลให้ถูกรูปแบบ");
+        if (pw.length < 6) return say("รหัสผ่านอย่างน้อย 6 ตัว");
+        if (pw !== v("suPass2")) return say("รหัสผ่านทั้งสองช่องไม่ตรงกัน");
+        if (rec.length < 6) return say("รหัสกู้คืนอย่างน้อย 6 ตัว (ไว้ใช้ตอนลืมรหัสผ่าน)");
+        // เก็บไว้ตั้งให้หลังยืนยันอีเมล (คีย์เดียวกับ DarkChat · เปิด DarkChat ครั้งแรกจะตั้งให้)
+        try { localStorage.setItem("darkchat_rec_pending", JSON.stringify({ email, code: rec })); } catch (x) {}
+        const btn = document.getElementById("btnSignup");
+        btn.disabled = true; btn.innerText = "กำลังสมัคร..."; loginMsg.innerText = "";
+        try {
+            const r = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.href.split("#")[0], data: { username: name, avatar: "" } } });
+            if (r.error) throw r.error;
+            const u = r.data && r.data.user;
+            if (u && Array.isArray(u.identities) && u.identities.length === 0) return say("อีเมลนี้มีบัญชีอยู่แล้ว เข้าสู่ระบบได้เลย");
+            document.getElementById("mhSignupForm").reset();
+            if (r.data.session) {
+                try { const x = await sb.rpc("acct_set_recovery", { p_code: rec }); if (!x.error) localStorage.removeItem("darkchat_rec_pending"); } catch (x) {}
+                await afterLogin(); return;
+            }
+            showMhForm("login");
+            document.getElementById("loginEmail").value = email;
+            say("สมัครแล้ว กดลิงก์ยืนยันในอีเมล " + email + " ก่อน แล้วค่อยเข้าสู่ระบบ (ถ้าไม่เห็น ดูในจดหมายขยะ)", true);
+        } catch (e) { say(thaiErr(e)); }
+        finally { btn.disabled = false; btn.innerText = "สมัครสมาชิก"; }
     }
     function togglePw() { const i = document.getElementById("loginPass"); i.type = i.type === "password" ? "text" : "password"; }
     async function logoutApp() {
@@ -4132,4 +4185,17 @@ window.__mhDemoRpc = {
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
+</script>
+<script>
+    NMLogin({
+        root: document.getElementById("login-screen"),
+        card: document.querySelector("#login-screen .login-card"),
+        mode: function () {
+            if (document.getElementById("gateBox").style.display !== "none" || document.getElementById("authBox").style.display === "none") return "gate";
+            return document.getElementById("mhSignupForm").hidden ? "login" : "signup";
+        },
+        toSignup: function () { showMhForm("signup"); },
+        toLogin: function () { showMhForm("login"); },
+        titles: { login: ["ยินดีต้อนรับ", "เข้าสู่ระบบมหาเฮง 999"], signup: ["สร้างบัญชี", "บัญชีเดียวกับ DarkChat ใช้ได้ทุกแอป"] }
+    });
 </script>
