@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="มหาเฮง 99">
+    <meta name="theme-color" content="#c9961a">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icon.png">
     <link rel="icon" type="image/png" href="icon.png">
     
@@ -27,7 +29,7 @@
             --p-font: 'Mali', sans-serif; --p-color: #333; --p-size: 1.8rem; --p-weight: 900; --p-stroke: transparent; --p-stroke-w: 0px;
         }
 
-        body { margin: 0; background: #fdf2ad; font-family: 'Kanit', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 80px; user-select: none; -webkit-tap-highlight-color: transparent; }
+        body { margin: 0; background: linear-gradient(165deg, #fdfaf2 0%, #f6eddc 52%, #ede0c6 100%) fixed; font-family: 'Kanit', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 80px; user-select: none; -webkit-tap-highlight-color: transparent; color: #241e30; }
 
         /* Login Screen */
         #login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; padding: 20px; box-sizing: border-box; }
@@ -154,23 +156,24 @@
         
        /* --- ชุดโค้ดใหม่: จัดการตารางเลื่อนได้และล็อคหัว --- */
         .table-container { 
-            max-height: 500px; /* จำกัดความสูงให้โชว์ประมาณ 15-20 แถว */
-            overflow-y: auto;  /* เพิ่มแถบเลื่อนแนวตั้งให้ใช้นิ้วปัดได้ */
+            max-height: 500px;
+            overflow-y: auto;
             overflow-x: auto; 
-            border: 1px solid #fa0f0f; 
-            border-radius: 10px;
+            border: 1px solid #e6dcc8; 
+            border-radius: 14px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.04);
         }
         table { width: 100%; border-collapse: collapse; }
         th { 
-            background: #f599f0; /* สีพื้นหลังหัวตาราง */
-            color: #000000;      /* สีตัวหนังสือหัวตาราง */
+            background: linear-gradient(135deg, #2a2238, #3d3152);
+            color: #fff6de;
             padding: 12px; 
             text-align: left; 
             font-size: 0.85rem; 
-            position: sticky;    /* พระเอกของเรา: สั่งให้ล็อคอยู่กับที่! */
+            position: sticky;
             top: 0; 
             z-index: 10; 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12); 
         }
         td { border-bottom: 1px solid #f1f2f6; padding: 12px; font-size: 0.95rem; white-space: nowrap; vertical-align: middle; }
         .btn-group { display: flex; gap: 10px; margin-top: 25px; flex-wrap: wrap; }
@@ -702,6 +705,44 @@
 #mhToast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(30px); background:#2f3542; color:#fff; padding:10px 18px; border-radius:30px; font-family:'Kanit';
     font-size:.9rem; opacity:0; pointer-events:none; transition:all .25s; z-index:20000; max-width:90vw; text-align:center; }
 #mhToast.show { opacity:1; transform:translateX(-50%) translateY(0); } #mhToast.bad { background:#e74c3c; }
+
+/* ---------- ✨ V21 LUXURY STATS BAR · BULK BOOKING · VIP CARD STUDIO ---------- */
+.live-stats-wrap { width: 95%; max-width: 800px; margin-top: 8px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border: 1px solid #eadcc0; border-radius: 18px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(85,60,15,0.08); box-sizing: border-box; }
+.live-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+.ls-item { background: #fbf8f1; border-radius: 12px; padding: 6px 4px; border: 1px solid #f0e6d2; }
+.ls-item small { display: block; font-size: 0.7rem; color: #7a6f5d; }
+.ls-item b { display: block; font-size: 0.98rem; color: #2a2238; }
+.ls-item.ok b { color: #15803d; } .ls-item.warn b { color: #dc2626; } .ls-item.gold b { color: #b45309; }
+.ls-track { height: 7px; background: #eee6d6; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+.ls-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #10b981); border-radius: 99px; transition: width 0.35s ease; }
+.quick-board-bar { width: 95%; max-width: 800px; display: flex; gap: 8px; margin-top: 8px; box-sizing: border-box; }
+.qb-btn { flex: 1; padding: 9px 8px; border: 1px solid #e5d8bd; border-radius: 14px; background: #fff; color: #2a2238; font-family: 'Kanit', sans-serif; font-weight: 700; font-size: 0.84rem; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.06); transition: transform 0.12s, background 0.15s; white-space: nowrap; }
+.qb-btn:active { transform: scale(0.96); }
+.qb-btn.on { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(217,119,6,0.32); }
+.bulk-action-bar { display: none; width: 95%; max-width: 800px; margin-top: 8px; padding: 10px 14px; border-radius: 16px; background: linear-gradient(135deg, #2a2238, #3d2e52); color: #fff; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; box-shadow: 0 8px 22px rgba(42,34,56,0.28); }
+.bulk-action-bar.show { display: flex; flex-wrap: wrap; }
+.bulk-action-bar button { padding: 8px 14px; border: none; border-radius: 12px; font-family: 'Kanit'; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+.num.bulk-pick { outline: 3px solid #f59e0b !important; box-shadow: 0 0 0 3px rgba(245,158,11,0.45), 0 4px 12px rgba(245,158,11,0.45) !important; transform: scale(1.06); z-index: 4; }
+.tbl-num-btn { background: #f3ecff; color: #5b21b6; border: 1px solid #ddd6fe; border-radius: 8px; padding: 4px 10px; font-family: 'Kanit'; font-weight: 800; cursor: pointer; }
+.tbl-num-btn:hover { background: #ede9fe; }
+.cust-sugs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 2px 0 8px; max-height: 84px; overflow-y: auto; }
+.cust-sug-chip { background: #f5f0ff; color: #5b21b6; border: 1px solid #d8ccff; border-radius: 20px; padding: 4px 11px; font-family: 'Kanit'; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.cust-sug-chip:hover { background: #e9dfff; }
+.card-studio-bar { padding: 10px 14px 14px; background: #faf8f4; border-top: 1px solid #eee5d3; display: flex; flex-direction: column; gap: 8px; }
+.card-theme-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ct-pill { padding: 7px 4px; border-radius: 12px; border: 1.5px solid #e2d8c5; background: #fff; color: #333; font-family: 'Kanit'; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.ct-pill.on { background: linear-gradient(135deg, #2a2238, #453560); color: #fde68a; border-color: #d49a1a; }
+.card-footer-in { width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 12px; border: 1.5px solid #e5dccb; font-family: 'Kanit'; font-size: 0.85rem; background: #fff; outline: none; }
+.card-footer-in:focus { border-color: #d49a1a; }
+.card-act-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; }
+#btnCardImg { margin: 0 !important; width: 100% !important; padding: 11px 10px; border: none; border-radius: 14px; background: linear-gradient(135deg, #d99b1e, #b45309); color: #fff; font-family: 'Kanit'; font-weight: 700; font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 12px rgba(180,83,9,0.28); }
+#btnCardCopy { padding: 11px 10px; border: 1.5px solid #d49a1a; border-radius: 14px; background: #fffbeb; color: #92400e; font-family: 'Kanit'; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+.number-badge.paid { background: #dcfce7; color: #166534; }
+.number-badge.unpaid { background: #ffe4e6; color: #9f1239; }
+.cust-status-pill { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+.cust-status-pill.paid { background: #dcfce7; color: #166534; }
+.cust-status-pill.unpaid { background: #ffe4e6; color: #9f1239; }
+.mark-paid-mini { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: none; border-radius: 20px; padding: 7px 14px; font-family: 'Kanit'; font-size: 0.82rem; font-weight: 700; cursor: pointer; margin-top: -8px; margin-bottom: 6px; box-shadow: 0 3px 8px rgba(22,163,74,0.28); }
 </style>
 </head>
 <body>
@@ -791,6 +832,27 @@
         </div>
     </div>
     <div id="syncBadge" onclick="flushNow()" style="width:95%; max-width:800px; text-align:right; font-size:0.75rem; color:#2ed573; margin:4px 0 -4px; cursor:pointer;">☁️ บันทึกแล้ว</div>
+    <div id="liveStatsBar" class="live-stats-wrap">
+        <div class="live-stats-grid">
+            <div class="ls-item gold"><small>ขายแล้ว</small><b id="lsSold">0/100</b></div>
+            <div class="ls-item"><small>เหลือว่าง</small><b id="lsLeft">100</b></div>
+            <div class="ls-item ok"><small>จ่ายแล้ว</small><b id="lsPaid">฿0</b></div>
+            <div class="ls-item warn"><small>ค้างจ่าย</small><b id="lsUnpaid">฿0</b></div>
+        </div>
+        <div class="ls-track"><div class="ls-fill" id="lsFill"></div></div>
+    </div>
+    <div class="quick-board-bar">
+        <button type="button" id="btnBulkMode" class="qb-btn" onclick="toggleBulkMode()">⚡ จองหลายเบอร์</button>
+        <button type="button" id="btnExportBoard" class="qb-btn" onclick="exportBoardImage()">📸 เซฟรูปแผง</button>
+        <button type="button" class="qb-btn" onclick="copyFreeNumbers()">📋 คัดลอกเบอร์ว่าง</button>
+    </div>
+    <div id="bulkActionBar" class="bulk-action-bar">
+        <div id="bulkCountTxt" style="font-weight:700; font-size:0.92rem;">เลือกแล้ว 0 เบอร์</div>
+        <div style="display:flex; gap:6px;">
+            <button type="button" style="background:#22c55e; color:#fff;" onclick="openBulkBookingModal()">✅ จองที่เลือก</button>
+            <button type="button" style="background:rgba(255,255,255,0.16); color:#fff;" onclick="toggleBulkMode(false)">ยกเลิก</button>
+        </div>
+    </div>
     <div id="resultBanner"></div>
     <div class="wrapper" id="gameWrapper">
         <div class="edit-hint">👆 ลาก/ขยายด้วยสองนิ้ว | แตะเพื่อแก้ไข</div>
@@ -833,8 +895,8 @@
                 <tbody id="adminTableBody"></tbody>
                 <tfoot>
                     <tr style="background:#f8f9fa; font-weight: 900;">
-                        <td colspan="3" style="text-align:right;">รวม:</td>
-                        <td id="totalSum" style="color:#ff4757; font-size:1.2rem;">0</td>
+                        <td colspan="4" style="text-align:right;">รวมยอด:</td>
+                        <td id="totalSum" style="color:#d97706; font-size:1.15rem;">0</td>
                         <td colspan="2"></td>
                     </tr>
                 </tfoot>
@@ -1081,7 +1143,6 @@
     </div>
 </div>
 
-</script>
 <input type="file" id="importBackupFile" accept=".json" style="display: none;" onchange="importBackupData(event)">
 
 <div id="backupModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
@@ -1128,30 +1189,39 @@
         to { opacity: 1; transform: translateY(0) scale(1); }
     }
 </style>
-<div id="bookingModal" class="modal-overlay">
+<div id="bookingModal" class="modal-overlay" onclick="if(event.target===this)closeModal('bookingModal')">
     <div class="modal-box">
-        <div style="font-size: 1.6rem; font-weight: 900; margin-bottom: 15px;">จัดการซื้อ <span id="modalNum" style="color:#8400db;"></span></div>
-        <div style="text-align: center; margin-bottom: 15px;">
-    <span style="font-family: 'Kanit', sans-serif; font-size: 18px; color: #0f5596;">คุณกำลังเลือกซื้อหมายเลข</span>
-    <div id="displayNum" style="font-size: 40px; font-weight: 900; color: #e84118; text-shadow: 2px 2px #312a17;">
-        <span id="displaySelectedNumber">--</span>
-    </div>
-</div>
-        <input type="text" id="inputName" class="modal-input" placeholder="ชื่อลูกค้า">
-        <input type="text" id="inputPrice" class="modal-input" placeholder="ราคา">
-       <input type="text" id="inputUrl" class="modal-input" placeholder="📍 ใส่ที่อยู่ หรือ ลิ้ง URL (ถ้ามี)">
+        <div id="bookingModalHeading" style="font-size: 1.45rem; font-weight: 900; margin-bottom: 8px;">จัดการซื้อ <span id="modalNum" style="color:#8400db;"></span></div>
+        <div style="text-align: center; margin-bottom: 10px;">
+            <span id="bookingSubLabel" style="font-family: 'Kanit', sans-serif; font-size: 15px; color: #0f5596;">คุณกำลังเลือกซื้อหมายเลข</span>
+            <div id="displayNum" style="font-size: 32px; font-weight: 900; color: #e84118; text-shadow: 1px 1px rgba(0,0,0,0.12); word-break: break-word;">
+                <span id="displaySelectedNumber">--</span>
+            </div>
+        </div>
+        <input type="text" id="inputName" class="modal-input" placeholder="ชื่อลูกค้า" oninput="renderCustomerSuggestions()">
+        <div id="custSugBox" class="cust-sugs"></div>
+        <input type="text" id="inputPrice" class="modal-input" placeholder="ราคา (ต่อเบอร์)">
+        <input type="text" id="inputUrl" class="modal-input" placeholder="📍 ใส่ที่อยู่ หรือ ลิ้ง URL (ถ้ามี)">
+        <label id="bookingPaidRow" style="display:flex; align-items:center; justify-content:center; gap:8px; margin:8px 0 4px; font-weight:700; color:#15803d; cursor:pointer;">
+            <input type="checkbox" id="inputIsPaid" class="pay-checkbox"> ✅ ชำระเงินแล้ว
+        </label>
         
-       <label for="bookingImage" style="display: block; background: #e3f2fd; color: #1565c0; padding: 12px; border-radius: 10px; cursor: pointer; text-align: center; font-weight: bold; margin-top: 10px; border: 1px dashed #90caf9;">
-            📷 แนบรูป (สลิป/ลูกค้า)
+        <label for="bookingImage" style="display: block; background: #e3f2fd; color: #1565c0; padding: 11px; border-radius: 12px; cursor: pointer; text-align: center; font-weight: bold; margin-top: 8px; border: 1px dashed #90caf9;">
+            📷 แนบรูป (สลิป / รูปลูกค้า)
         </label>
         <input type="file" id="bookingImage" accept="image/*" style="display:none;" onchange="handleBookingImage(event)">
         
         <div id="bookingImagePreview" style="display:none; margin-top:10px; text-align:center;">
-            <img id="bImgSrc" src="" style="max-height:100px; border-radius:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <img id="bImgSrc" src="" style="max-height:110px; border-radius:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor:pointer;" onclick="viewImage(this.src)">
+            <div><button type="button" onclick="clearBookingImagePreview()" style="background:#ffe4e6; color:#e11d48; border:none; border-radius:12px; padding:4px 12px; margin-top:6px; font-family:'Kanit'; font-size:0.8rem; font-weight:700; cursor:pointer;">🗑️ ลบรูปนี้</button></div>
         </div>
 
-        <button onclick="confirmBooking()" style="background:#2ed573; color:white; padding:15px; border-radius:50px; border:none; width:100%; font-weight:bold; cursor:pointer; margin-top:15px;">บันทึก</button>
-        <button onclick="closeModal('bookingModal')" style="background:none; border:none; color:#bbb; cursor:pointer; margin-top:15px;">ยกเลิก</button>
+        <button onclick="confirmBooking()" style="background:linear-gradient(135deg,#22c55e,#16a34a); color:white; padding:14px; border-radius:50px; border:none; width:100%; font-family:'Kanit'; font-weight:bold; font-size:1.02rem; cursor:pointer; margin-top:14px;">💾 บันทึก</button>
+        <div id="bookingEditExtras" style="display:none; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+            <button type="button" onclick="openCardForCurrentBooking()" style="background:#fffbeb; color:#92400e; border:1.5px solid #f59e0b; padding:10px 6px; border-radius:14px; font-family:'Kanit'; font-weight:700; cursor:pointer;">💌 การ์ดคนนี้</button>
+            <button type="button" onclick="cancelCurrentBooking()" style="background:#ffe4e6; color:#e11d48; border:1.5px solid #fda4af; padding:10px 6px; border-radius:14px; font-family:'Kanit'; font-weight:700; cursor:pointer;">🗑️ ยกเลิกเบอร์</button>
+        </div>
+        <button onclick="closeModal('bookingModal')" style="background:none; border:none; color:#999; cursor:pointer; margin-top:12px; font-family:'Kanit';">ยกเลิก</button>
     </div>
 </div>
 
@@ -1313,6 +1383,11 @@
         <div style="text-align: left; margin-bottom: 10px;">
             <label style="font-size: 0.9rem; font-weight: bold;">ข้อความ (ชื่อบัญชี / คำขอบคุณ)</label>
             <textarea id="sellerText" class="modal-input" rows="3" placeholder="เช่น น.ส.ใจดี รักเรียน ธ.กสิกร 123-4-56789-0"></textarea>
+        </div>
+
+        <div style="text-align: left; margin-bottom: 10px;">
+            <label style="font-size: 0.9rem; font-weight: bold;">✨ ข้อความท้ายการ์ดลูกค้า (ตั้งเองได้)</label>
+            <input type="text" id="sellerCardFooter" class="modal-input" style="font-size:0.95rem; padding:10px; text-align:left;" maxlength="90" placeholder="เช่น ขอบคุณที่อุดหนุน 🙏 · ไลน์ @myshop · โทร 08x-xxx-xxxx">
         </div>
         
         <div style="text-align: left; margin-bottom: 10px;">
@@ -1552,7 +1627,7 @@ function toggleDisplayMode() {
             if (!design.customBoxes) design.customBoxes = [];
             const st = { ...defaultSettings, ...(row.settings || {}) };
             const b = { id: row.id, dbId: row.id, roundId: rd.id, drawDate: rd.draw_date || "", name: row.name, data: {}, result: { top: rd.result_top || "", bottom: rd.result_bottom || "" },
-                settings: { price: st.price, top: st.top, bottom: st.bottom }, design, displayMode: row.display_mode || 0,
+                settings: { price: st.price, top: st.top, bottom: st.bottom, cardTheme: st.cardTheme || "gold", cardFooter: st.cardFooter ?? "" }, design, displayMode: row.display_mode || 0,
                 sellerInfo: { text: row.seller?.text || "", color: row.seller?.color || "#333333", imagePath: row.seller?.image_path || null,
                               image: row.seller?.image_path ? (URLS.get(row.seller.image_path) || "") : "" } };
             if (st.lastPrice !== undefined) b.lastPrice = st.lastPrice;
@@ -1878,6 +1953,10 @@ function toggleDisplayMode() {
     let currentBoardIdx = 0;
     let tempBookingImage = null; // เก็บรูประหว่างจอง
     let currentNum = null;
+    let bulkMode = false;
+    let bulkSelected = new Set();
+    let bookingTargetNums = [];
+    let bookingIsEdit = false;
 
     const defaultDesign = { 
         bgImage: "bg.jpg", bgSize: "100% 100%", bg1: "#ffffff", bg2: "#f0f0f0", border: "#eeeeee", borderWidth: 1, gridShape: "12px", 
@@ -1889,7 +1968,7 @@ function toggleDisplayMode() {
         dateTop: 25.5, dateLeft: 48.5, 
         customBoxes: [] 
     };
-    const defaultSettings = { price: "40", top: "1500", bottom: "1500" };
+    const defaultSettings = { price: "40", top: "1500", bottom: "1500", cardTheme: "gold", cardFooter: "" };
 
     const grid = document.getElementById("grid");
     const dateInput = document.getElementById("lottoDate");
@@ -1960,6 +2039,10 @@ function toggleDisplayMode() {
             dateBox.style.left = (b.design.dateLeft !== undefined ? b.design.dateLeft : 48.5) + "%";
             if(b.design.dateWidth) dateBox.style.minWidth = b.design.dateWidth + "px";
             if(b.design.dateHeight) dateBox.style.minHeight = b.design.dateHeight + "px";
+            const hide = !!b.design.hideDate;
+            dateBox.style.display = hide ? "none" : "flex";
+            const btnT = document.getElementById("btnToggleDate");
+            if (btnT) { btnT.innerHTML = hide ? "📅 เปิดปฏิทิน" : "📅 ปิดปฏิทิน"; btnT.style.background = hide ? "#3742fa" : "#ff4757"; }
         }
 
         document.getElementById("pricePerTicket").value = b.settings.price;
@@ -2196,6 +2279,9 @@ function renderGrid() {
         if(b.data && b.data[n]) {
             d.classList.add("booked");
         }
+        if (bulkMode && bulkSelected.has(n) && !(b.data && b.data[n])) {
+            d.classList.add("bulk-pick");
+        }
         
         // ระบบซ่อนเลข
         if (typeof isFiltered !== 'undefined' && isFiltered && b.data && b.data[n]) {
@@ -2204,65 +2290,23 @@ function renderGrid() {
             d.style.display = "flex";
             visibleCount++;
         }
-// ระบบคลิก
+        // ระบบคลิก (รองรับโหมดจองหลายเบอร์ + แตะเบอร์จองแล้วเพื่อดู/แก้ไขได้)
         d.onclick = () => {
             const wrapper = document.getElementById("gameWrapper");
             if(wrapper && wrapper.classList.contains("edit-mode")) return;
 
+            if (bulkMode) {
+                if (d.classList.contains("booked")) { mhToast(`เบอร์ ${n} ถูกจองแล้ว`, true); return; }
+                if (bulkSelected.has(n)) { bulkSelected.delete(n); d.classList.remove("bulk-pick"); }
+                else { bulkSelected.add(n); d.classList.add("bulk-pick"); }
+                updateBulkBar();
+                return;
+            }
+
             if(!d.classList.contains("booked")){
-                if (typeof currentNum !== 'undefined') currentNum = n;
-                
-                // 🌟🌟🌟 [เริ่ม] ส่วนที่แก้ไขเพื่อล้างค่ารูปภาพก่อนเปิดหน้าต่าง 🌟🌟🌟
-                if (typeof tempBookingImage !== 'undefined') tempBookingImage = null; // ล้างตัวแปร
-                
-                // 1. ล้างช่องเลือกไฟล์
-                const fileInput = document.getElementById("bookingImageInput"); 
-                if (fileInput) fileInput.value = "";
-                
-                // 2. ล้างรูปภาพที่แสดงค้างอยู่
-                const previewImg = document.getElementById("bImgSrc");
-                if (previewImg) previewImg.src = "";
-                
-                // 3. ซ่อนกล่องพรีวิว
-                const previewBox = document.getElementById("bookingImagePreview");
-                if (previewBox) previewBox.style.display = "none";
-                // 🌟🌟🌟 [จบ] ส่วนที่แก้ไขเพื่อล้างค่ารูปภาพ 🌟🌟🌟
-                
-                const modal = document.getElementById("bookModal") || document.getElementById("bookingModal");
-                const title = document.getElementById("modalTitle") || document.getElementById("modalNumDisplay");
-                if(title) title.innerText = n;
-
-                const priceInput = document.getElementById("bookPrice") || document.getElementById("price") || document.querySelector('input[placeholder*="ราคา"]');
-                if (priceInput) {
-                    if (b.lastPrice !== undefined) {
-                        priceInput.value = b.lastPrice;
-                    } else {
-                        priceInput.value = "";
-                    }
-                    
-                    priceInput.oninput = function() {
-                        b.lastPrice = this.value;
-                        if (typeof saveAll === "function") saveAll(); 
-                        else if (typeof saveBoards === "function") saveBoards();
-                    };
-                }
-
-                if(modal) {
-                    modal.style.display = "flex";
-                    // ✅ แสดงเบอร์ที่เลือกในหน้าต่าง
-                    const displayElement = document.getElementById("displaySelectedNumber");
-                    if (displayElement) {
-                        displayElement.innerText = n;
-                    }
-                }
+                openBookingNew([n]);
             } else {
-                if(confirm("ยกเลิกเบอร์ " + n + "?")){ 
-                    delete b.data[n]; 
-                    if (typeof saveAll === "function") saveAll(); 
-                    else if (typeof saveBoards === "function") saveBoards(); 
-                    renderGrid(); 
-                    if (typeof updateAdminTable === "function") updateAdminTable(); 
-                }
+                openBookingEditor(n);
             }
         };
         g.appendChild(d);
@@ -2306,55 +2350,154 @@ function renderGrid() {
         }
     }
 }
+function clearBookingImagePreview() {
+    tempBookingImage = null;
+    const fi = document.getElementById("bookingImage"); if (fi) fi.value = "";
+    const img = document.getElementById("bImgSrc"); if (img) img.removeAttribute("src");
+    const box = document.getElementById("bookingImagePreview"); if (box) box.style.display = "none";
+}
+
+function getKnownCustomers() {
+    const b = boards[currentBoardIdx]; if (!b) return [];
+    const map = new Map();
+    Object.values(b.data || {}).forEach(it => {
+        const nm = String(it?.name || "").trim();
+        if (!nm || nm === "ไม่ระบุ") return;
+        const cur = map.get(nm) || { name: nm, image: "", url: "", count: 0 };
+        cur.count++;
+        if (it.image && !cur.image) cur.image = it.image;
+        if (it.url && !cur.url) cur.url = it.url;
+        map.set(nm, cur);
+    });
+    return [...map.values()].sort((a, c) => c.count - a.count || a.name.localeCompare(c.name));
+}
+
+function renderCustomerSuggestions() {
+    const box = document.getElementById("custSugBox"); if (!box) return;
+    const q = (document.getElementById("inputName")?.value || "").trim().toLowerCase();
+    const list = getKnownCustomers().filter(c => (!q || c.name.toLowerCase().includes(q)) && c.name.toLowerCase() !== q).slice(0, 6);
+    box.innerHTML = "";
+    list.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "cust-sug-chip";
+        btn.textContent = (c.image ? "🖼️ " : "👤 ") + c.name;
+        btn.onclick = () => {
+            document.getElementById("inputName").value = c.name;
+            if (c.url && !document.getElementById("inputUrl").value) document.getElementById("inputUrl").value = c.url;
+            if (c.image && !tempBookingImage) {
+                tempBookingImage = c.image;
+                document.getElementById("bImgSrc").src = c.image;
+                document.getElementById("bookingImagePreview").style.display = "block";
+            }
+            box.innerHTML = "";
+        };
+        box.appendChild(btn);
+    });
+}
+
+function openBookingNew(nums) {
+    const b = boards[currentBoardIdx]; if (!b || !nums.length) return;
+    bookingTargetNums = nums.slice().sort();
+    bookingIsEdit = false;
+    currentNum = bookingTargetNums[0];
+    clearBookingImagePreview();
+    document.getElementById("inputName").value = "";
+    document.getElementById("inputUrl").value = "";
+    document.getElementById("inputIsPaid").checked = false;
+    const priceInput = document.getElementById("inputPrice");
+    priceInput.value = b.lastPrice !== undefined && b.lastPrice !== "" ? b.lastPrice : (b.settings?.price || "40");
+    priceInput.oninput = function() { b.lastPrice = this.value; };
+    document.getElementById("bookingModalHeading").innerHTML = bookingTargetNums.length > 1
+        ? `⚡ จองพร้อมกัน <span style="color:#d97706;">${bookingTargetNums.length} เบอร์</span>`
+        : `จัดการซื้อ <span id="modalNum" style="color:#8400db;">${escH(currentNum)}</span>`;
+    document.getElementById("bookingSubLabel").textContent = bookingTargetNums.length > 1 ? "หมายเลขที่เลือกทั้งหมด" : "คุณกำลังเลือกซื้อหมายเลข";
+    const disp = document.getElementById("displaySelectedNumber");
+    disp.textContent = bookingTargetNums.join(", ");
+    disp.style.fontSize = bookingTargetNums.length > 3 ? "20px" : "36px";
+    document.getElementById("bookingEditExtras").style.display = "none";
+    renderCustomerSuggestions();
+    document.getElementById("bookingModal").style.display = "flex";
+    setTimeout(() => document.getElementById("inputName").focus(), 60);
+}
+
+function openBookingEditor(num) {
+    const b = boards[currentBoardIdx], it = b?.data?.[num]; if (!it) return;
+    bookingTargetNums = [num];
+    bookingIsEdit = true;
+    currentNum = num;
+    clearBookingImagePreview();
+    document.getElementById("inputName").value = it.name || "";
+    document.getElementById("inputPrice").value = it.price || b.settings?.price || "";
+    document.getElementById("inputUrl").value = it.url || "";
+    document.getElementById("inputIsPaid").checked = !!it.isPaid;
+    if (it.image) {
+        tempBookingImage = it.image;
+        document.getElementById("bImgSrc").src = it.image;
+        document.getElementById("bookingImagePreview").style.display = "block";
+    }
+    document.getElementById("bookingModalHeading").innerHTML = `✏️ แก้ไขข้อมูลเบอร์ <span id="modalNum" style="color:#8400db;">${escH(num)}</span>`;
+    document.getElementById("bookingSubLabel").textContent = `บันทึกเมื่อ ${it.datetime || "-"}`;
+    const disp = document.getElementById("displaySelectedNumber");
+    disp.textContent = num; disp.style.fontSize = "36px";
+    document.getElementById("bookingEditExtras").style.display = "grid";
+    renderCustomerSuggestions();
+    document.getElementById("bookingModal").style.display = "flex";
+}
+
+function openCardForCurrentBooking() {
+    const b = boards[currentBoardIdx], it = b?.data?.[currentNum];
+    if (!it) return;
+    const targetName = it.name;
+    closeModal("bookingModal");
+    openCardSlider();
+    const idx = summaryCustomers.findIndex(c => c.name === targetName);
+    if (idx >= 0) goToSlide(idx);
+}
+
+function cancelCurrentBooking() {
+    const b = boards[currentBoardIdx]; if (!b || !currentNum || !b.data[currentNum]) return;
+    if (!confirm(`ยกเลิกการจองเบอร์ ${currentNum} (${b.data[currentNum].name})?`)) return;
+    delete b.data[currentNum];
+    saveAll(); renderGrid(); updateAdminTable(); closeModal("bookingModal");
+    mhToast(`🗑️ ยกเลิกเบอร์ ${currentNum} แล้ว`);
+}
+
 function confirmBooking() {
+    const b = boards[currentBoardIdx];
+    const nums = bookingTargetNums.length ? bookingTargetNums : (currentNum ? [currentNum] : []);
+    if (!b || !nums.length) return;
     const name = document.getElementById("inputName").value.trim() || "ไม่ระบุ";
-    const price = document.getElementById("inputPrice").value.trim();
-    
-    // ดึงข้อมูล URL จากช่องกรอก
-    const inputUrl = document.getElementById("inputUrl") ? document.getElementById("inputUrl").value.trim() : ""; 
+    const price = document.getElementById("inputPrice").value.trim() || b.settings?.price || "40";
+    const inputUrl = document.getElementById("inputUrl") ? document.getElementById("inputUrl").value.trim() : "";
+    const isPaid = !!document.getElementById("inputIsPaid")?.checked;
+    b.lastPrice = price;
 
     const now = new Date();
     const dateStr = `${now.getDate().toString().padStart(2,'0')}/${(now.getMonth()+1).toString().padStart(2,'0')}/${(now.getFullYear()+543).toString().slice(-2)}`;
     const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
-    
-    // บันทึกลงระบบ
-    boards[currentBoardIdx].data[currentNum] = { 
-        name, 
-        price, 
-        url: inputUrl,  
-        datetime: `${dateStr} ${timeStr}`, 
-        image: tempBookingImage, // เซฟรูปจากตัวแปรนี้
-        isPaid: false 
-    };
-    
-    // 🟢 ล้างช่องลิ้งก์ให้ "ว่างเปล่า" ทันทีหลังกดบันทึก
-    if (document.getElementById("inputUrl")) {
-        document.getElementById("inputUrl").value = "";
-    }
 
-    // 🌟 [ส่วนที่แก้ไข] ล้างค่ารูปภาพทั้งหมด เพื่อเตรียมพร้อมสำหรับซื้อเบอร์ถัดไป
-    tempBookingImage = null; // 1. ล้างค่าในตัวแปร
-    
-    // 2. ล้างช่องกดเลือกไฟล์ 
-    // (หมายเหตุ: ถ้าใน HTML คุณใช้ id ช่องเลือกไฟล์ชื่ออื่น ให้เปลี่ยน "bookingImageInput" เป็นชื่อของคุณ)
-    let fileInput = document.getElementById("bookingImageInput"); 
-    if (fileInput) {
-        fileInput.value = "";
-    }
-    
-    // 3. ซ่อนและเคลียร์รูปที่พรีวิวโชว์อยู่ (แก้ ID ให้ตรงกับหน้า HTML ของคุณแล้ว)
-    if (document.getElementById("bImgSrc")) {
-        document.getElementById("bImgSrc").src = "";
-    }
-    if (document.getElementById("bookingImagePreview")) {
-        document.getElementById("bookingImagePreview").style.display = "none";
-    }
-    
-    // บันทึกและอัปเดตหน้าจอ
-    saveAll(); 
-    renderGrid(); 
-    updateAdminTable(); 
-    closeModal('bookingModal'); 
+    nums.forEach(num => {
+        const old = bookingIsEdit ? b.data[num] : null;
+        b.data[num] = {
+            name,
+            price,
+            url: inputUrl,
+            datetime: old?.datetime || `${dateStr} ${timeStr}`,
+            image: tempBookingImage,
+            imagePath: (old && old.image === tempBookingImage) ? old.imagePath : null,
+            isPaid
+        };
+    });
+
+    if (document.getElementById("inputUrl")) document.getElementById("inputUrl").value = "";
+    clearBookingImagePreview();
+    if (bulkMode) toggleBulkMode(false);
+
+    saveAll();
+    renderGrid();
+    updateAdminTable();
+    closeModal('bookingModal');
+    mhToast(bookingIsEdit ? `✅ อัปเดตเบอร์ ${nums[0]} แล้ว` : nums.length > 1 ? `✅ จองพร้อมกัน ${nums.length} เบอร์ให้ ${name} แล้ว` : `✅ จองเบอร์ ${nums[0]} แล้ว`);
 }
 
     function viewImage(src) {
@@ -2371,6 +2514,12 @@ function confirmBooking() {
         }
     }
 
+    function safeUrl(u) {
+        const s = String(u || "").trim();
+        return /^https?:\/\//i.test(s) ? s : "";
+    }
+    const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#eceff5"/><circle cx="40" cy="30" r="14" fill="#94a3b8"/><path d="M16 68c2-14 12-20 24-20s22 6 24 20" fill="#94a3b8"/></svg>');
+
   function updateAdminTable() {
     const body = document.getElementById("adminTableBody"); 
     body.innerHTML = "";
@@ -2386,34 +2535,33 @@ function confirmBooking() {
         if (payFilter === "paid" && !isPaid) return;
         if (payFilter === "unpaid" && isPaid) return;
 
-        if(n.includes(key) || item.name.toLowerCase().includes(key)){
-            total += parseFloat(item.price.replace(/,/g,'')) || 0;
+        if(n.includes(key) || String(item.name || "").toLowerCase().includes(key)){
+            total += parseFloat(String(item.price || "").replace(/,/g,'')) || 0;
             
             const imgHtml = item.image 
-                ? `<img src="${item.image}" style="width:35px; height:35px; object-fit:cover; border-radius:5px; cursor:pointer; border:1px solid #ddd;" onclick="viewImage('${item.image}')">` 
+                ? `<img src="${escH(item.image)}" style="width:35px; height:35px; object-fit:cover; border-radius:6px; cursor:pointer; border:1px solid #ddd;" data-view-img="${escH(item.image)}" onclick="viewImage(this.dataset.viewImg)">` 
                 : '<span style="color:#ccc;">-</span>';
             
             const checkedStr = isPaid ? "checked" : "";
 
-            // --- ส่วนที่เพิ่มเข้ามาใหม่: สร้างปุ่มลิงก์ URL ---
-            const urlLinkBtn = item.url && item.url.trim() !== "" 
-                ? `<a href="${item.url}" target="_blank" style="display:inline-block; background: #4D96FF; color: white; padding: 4px 8px; border-radius: 5px; text-decoration: none; font-size: 0.8rem; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">📍 ที่อยู่</a>` 
-                : '<span style="color:#ccc;">-</span>';
-            // ------------------------------------------
+            const cleanUrl = safeUrl(item.url);
+            const urlLinkBtn = cleanUrl
+                ? `<a href="${escH(cleanUrl)}" target="_blank" rel="noopener" style="display:inline-block; background: #4D96FF; color: white; padding: 4px 8px; border-radius: 6px; text-decoration: none; font-size: 0.8rem; font-weight: bold;">📍 ลิงก์</a>`
+                : (item.url && item.url.trim() ? `<span style="font-size:0.82rem; color:#555;" title="${escH(item.url)}">${escH(item.url.slice(0, 18))}${item.url.length > 18 ? '…' : ''}</span>` : '<span style="color:#ccc;">-</span>');
 
-            // แทรก ${urlLinkBtn} ต่อจากชื่อลูกค้า
             body.innerHTML += `<tr>
-                <td>${n}</td>
-                <td>${item.name}</td>
+                <td><button type="button" class="tbl-num-btn" onclick="openBookingEditor('${escH(n)}')">${escH(n)}</button></td>
+                <td>${escH(item.name)}</td>
                 <td>${urlLinkBtn}</td> <td>${imgHtml}</td>
-                <td>${item.price}</td>
-                <td><input type="checkbox" class="pay-checkbox" ${checkedStr} onchange="togglePayStatus('${n}')"></td>
-                <td>${item.datetime}</td>
+                <td>${escH(item.price)}</td>
+                <td><input type="checkbox" class="pay-checkbox" ${checkedStr} onchange="togglePayStatus('${escH(n)}')"></td>
+                <td>${escH(item.datetime)}</td>
             </tr>`;
         }
     });
     document.getElementById("totalSum").innerText = total.toLocaleString();
     renderBoardSelector(); 
+    if (typeof updateLiveStatsBar === "function") updateLiveStatsBar();
 }
     function openDetailedSummary() {
         const data = boards[currentBoardIdx].data;
@@ -2481,8 +2629,8 @@ function confirmBooking() {
     function nextBoard() { if(currentBoardIdx<boards.length-1){ currentBoardIdx++; renderBoardUI(); } }
     function initSwipe() {
         let x=0; const w=document.getElementById("gameWrapper");
-        w.ontouchstart=e=>x=e.changedTouches[0].clientX;
-        w.ontouchend=e=>{ const dx=e.changedTouches[0].clientX-x; if(dx<-50)nextBoard(); else if(dx>50)prevBoard(); };
+        w.ontouchstart=e=>{ if(isEditMode || bulkMode) return; x=e.changedTouches[0].clientX; };
+        w.ontouchend=e=>{ if(isEditMode || bulkMode) return; const dx=e.changedTouches[0].clientX-x; if(dx<-65)nextBoard(); else if(dx>65)prevBoard(); };
     }
     function closeModal(id){ document.getElementById(id).style.display="none"; }
     function saveGameSettings() { 
@@ -2727,10 +2875,11 @@ function changeBgSize() {
     function openBgSelector() {
         document.getElementById("ed-bg-size").value = boards[currentBoardIdx].design.bgSize || "100% 100%";
         const c = document.getElementById("bgGridContainer"); c.innerHTML = "";
-        for (let i = 1; i <= 20; i++) {
+        for (let i = 1; i <= 10; i++) {
             const img = document.createElement("img"); img.src = `Background/bg${i}.jpg`; img.className = "bg-thumb";
+            img.loading = "lazy";
             img.onerror = function() { this.style.display = "none"; };
-            img.onclick = function() { boards[currentBoardIdx].design.bgImage = this.src; saveAll(); renderBoardUI(); closeModal("bgSelectModal"); };
+            img.onclick = function() { boards[currentBoardIdx].design.bgImage = `Background/bg${i}.jpg`; delete boards[currentBoardIdx].design.bgPath; saveAll(); renderBoardUI(); closeModal("bgSelectModal"); };
             c.appendChild(img);
         }
         document.getElementById("bgSelectModal").style.display = "flex";
@@ -2919,6 +3068,8 @@ function openSellerInfoModal() {
     txtArea.value = info.text || "";
     txtArea.style.color = info.color || "#333333";
     document.getElementById("sellerTextColor").value = info.color || "#333333";
+    const cf = document.getElementById("sellerCardFooter");
+    if (cf) cf.value = board.settings?.cardFooter || "";
     const preview = document.getElementById("sellerImgPreview"), removeBtn = document.getElementById("btnRemoveSellerImg");
     if (info.image) { preview.src = info.image; preview.style.display = "block"; removeBtn.style.display = "block"; }
     else { preview.removeAttribute("src"); preview.style.display = "none"; removeBtn.style.display = "none"; }
@@ -2961,10 +3112,13 @@ function saveSellerInfo() {
     if (!board.sellerInfo) board.sellerInfo = {};
     board.sellerInfo.text = document.getElementById("sellerText").value;
     board.sellerInfo.color = document.getElementById("sellerTextColor").value;
+    const cf = document.getElementById("sellerCardFooter");
+    if (cf) { board.settings = board.settings || {}; board.settings.cardFooter = cf.value.trim().slice(0, 90); }
     const p = document.getElementById("sellerImgPreview");
     if (p.dataset.changed) board.sellerInfo.image = p.getAttribute("src") || "";
     saveAll();
     closeSellerInfoModal();
+    mhToast("✅ บันทึกข้อมูลผู้รับเงินและท้ายการ์ดแล้ว");
 }
 // =========================================================
 // เริ่มต้น JavaScript: ระบบ Card Slider สรุปลูกค้า
@@ -3016,15 +3170,17 @@ function openCardSlider() {
             
             customersData[name].numbers.push(num);
             
-            // ดึงราคา (รองรับทั้งการดึงจากเบอร์, จากตั้งค่าแผง หรือราคาแผงรวม)
-            let price = parseInt(bookingInfo.price) || 0;
+            // ดึงราคา (รองรับคอมม่า เช่น 1,000)
+            let price = mhMoney(bookingInfo.price);
             if (price === 0 && board.settings && board.settings.price) {
-                price = parseInt(board.settings.price);
+                price = mhMoney(board.settings.price);
             } else if (price === 0 && board.price) {
-                price = parseInt(board.price);
+                price = mhMoney(board.price);
             }
             
             customersData[name].totalPrice += price;
+            customersData[name].paidPrice = (customersData[name].paidPrice || 0) + (bookingInfo.isPaid ? price : 0);
+            if (bookingInfo.isPaid) customersData[name].paidCount = (customersData[name].paidCount || 0) + 1;
             
             if (bookingInfo.image) {
                 customersData[name].image = bookingInfo.image;
@@ -3056,6 +3212,7 @@ function openCardSlider() {
     currentSlideIndex = 0;
     renderSlider();
     renderSellerInfo(board);
+    if (typeof syncCardToolbar === "function") syncCardToolbar();
     overlay.style.display = "flex";
 }
 function closeCardSlider() {
@@ -3069,55 +3226,40 @@ function renderSlider() {
     dotsContainer.innerHTML = "";
 
     summaryCustomers.forEach((cust, index) => {
-        // 1. สร้างการ์ดลูกค้า
         const card = document.createElement("div");
         card.className = "customer-card";
-        
-        // เช็คว่ามีรูปไหม ถ้าไม่มีให้ใส่ไอคอนคน
+        const b = boards[currentBoardIdx];
         const imgDisplay = cust.image 
-            ? `<img src="${cust.image}" class="customer-img">` 
-            : `<div class="customer-img" style="display:flex; justify-content:center; align-items:center; font-size:3rem; color:#ccc;">👤</div>`;
+            ? `<img src="${escH(cust.image)}" class="customer-img">` 
+            : `<div class="customer-img" style="display:flex; justify-content:center; align-items:center; font-size:2.6rem; color:#b8860b; background:linear-gradient(135deg,#fff8dc,#f3e5ab); font-weight:900;">${escH(cust.name.charAt(0).toUpperCase() || '👤')}</div>`;
             
-        // --- 🟢 ปรับโค้ดส่วนนี้: สร้างปุ่ม URL แบบวางซ้อน (Absolute) บนรูป ---
-        const urlLinkBtn = cust.url && cust.url.trim() !== "" 
-            ? `<a href="${cust.url}" target="_blank" style="
-                position: absolute; 
-                top: 5px; 
-                right: 1px; 
-                background: #ff4757; 
-                color: white; 
-                padding: 4px 10px; 
-                border-radius: 20px; 
-                text-decoration: none; 
-                font-size: 0.8rem; 
-                font-weight: bold; 
-                box-shadow: 0 2px 5px rgba(0,0,0,0.3); 
-                z-index: 5;
-                transition: transform 0.2s;
-            " onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">📍 โหลดที่อยู่ </a>` 
+        const cleanUrl = safeUrl(cust.url);
+        const urlLinkBtn = cleanUrl
+            ? `<a href="${escH(cleanUrl)}" target="_blank" rel="noopener" style="position:absolute; top:6px; right:8px; background:#ff4757; color:white; padding:4px 10px; border-radius:20px; text-decoration:none; font-size:0.78rem; font-weight:bold; box-shadow:0 2px 6px rgba(0,0,0,0.25); z-index:5;">📍 ลิงก์</a>` 
             : '';
-        // --------------------------------------------------
 
-        // วนลูปเบอร์ที่ซื้อมาทำเป็นป้ายสวยๆ
-        const numbersHtml = cust.numbers.map(n => `<span class="number-badge">${n}</span>`).join(" ");
+        const unpaid = Math.max(0, cust.totalPrice - (cust.paidPrice || 0));
+        const numbersHtml = cust.numbers.slice().sort().map(n => {
+            const paid = !!b.data[n]?.isPaid;
+            return `<span class="number-badge ${paid ? 'paid' : 'unpaid'}">${escH(n)}</span>`;
+        }).join(" ");
 
-        // --- 🟢 ปรับโครงสร้าง HTML เพื่อให้ปุ่ม URL ซ้อนบนรูป ---
-        // 1. หุ้มส่วนรูปและปุ่มด้วย <div> ที่มี style="position:relative;"
-        // 2. ลบปุ่ม URL ออกจากส่วนชื่อ (ให้เหลือแค่ ${cust.name})
         card.innerHTML = `
             <div style="position: relative; display: inline-block; width: 100%; text-align: center;">
                 ${imgDisplay}
-                ${urlLinkBtn}  </div>
-            
-            <div class="customer-name">${cust.name}</div> <div class="customer-numbers">
-                <div style="font-size:0.8rem; color:#666; margin-bottom:5px;">เบอร์ที่ซื้อ:</div>
+                ${urlLinkBtn}
+            </div>
+            <div class="customer-name">${escH(cust.name)}</div>
+            <div class="cust-status-pill ${unpaid === 0 ? 'paid' : 'unpaid'}">${unpaid === 0 ? '✅ ชำระครบแล้ว' : '⏳ ค้างชำระ ฿' + unpaid.toLocaleString()}</div>
+            <div class="customer-numbers">
+                <div style="font-size:0.78rem; color:#666; margin-bottom:6px;">เบอร์ที่ซื้อ (${cust.numbers.length} เบอร์):</div>
                 ${numbersHtml}
             </div>
             <div class="customer-total">ยอดรวม: ฿${cust.totalPrice.toLocaleString()}</div>
+            ${unpaid > 0 ? `<button type="button" class="mark-paid-mini" onclick="markCustomerAllPaid('${escH(cust.name)}')">✅ ติ๊กจ่ายครบทั้งหมดให้คนนี้</button>` : ''}
         `;
         track.appendChild(card);
 
-        // 2. สร้างจุด (Dots) ด้านล่าง
         const dot = document.createElement("div");
         dot.className = `dot ${index === 0 ? 'active' : ''}`;
         dot.onclick = () => goToSlide(index);
@@ -3140,16 +3282,15 @@ function renderSellerInfo(board) {
         sellerColor = board.sellerInfo.color || "#333";
     }
 
-
     const imgDisplay = sellerImage 
-        ? `<img src="${sellerImage}" class="seller-img">` 
+        ? `<img src="${escH(sellerImage)}" class="seller-img">` 
         : `<div class="seller-img" style="display:flex; justify-content:center; align-items:center; font-size:2rem; color:#ccc; background:#eee;">🏪</div>`;
 
     sellerContainer.innerHTML = `
         ${imgDisplay}
         <div class="seller-info">
             <div class="seller-info-title">ข้อมูลผู้ขาย / ผู้รับเงิน</div>
-            <div class="seller-info-text" style="color: ${sellerColor}">${sellerName}</div>
+            <div class="seller-info-text" style="color: ${escH(sellerColor)}; white-space: pre-line;">${escH(sellerName)}</div>
         </div>
     `;
 }
@@ -3202,11 +3343,6 @@ function handleSwipe() {
     if (touchEndX < touchStartX - 50) moveSlider(1); // ปัดซ้าย (ดูคนถัดไป)
     if (touchEndX > touchStartX + 50) moveSlider(-1); // ปัดขวา (ดูคนก่อนหน้า)
 }
-
-function handleSwipe() {
-    if (touchEndX < touchStartX - 50) moveSlider(1); // ปัดซ้าย (ดูคนถัดไป)
-    if (touchEndX > touchStartX + 50) moveSlider(-1); // ปัดขวา (ดูคนก่อนหน้า)
-}
 // =========================================================
 // สิ้นสุด JavaScript: ระบบ Card Slider สรุปลูกค้า
 // =========================================================
@@ -3214,19 +3350,17 @@ function handleSwipe() {
 // ฟังก์ชัน เปิด/ปิด การแสดงผลปฏิทิน (Date Box)
 // =========================================================
 function toggleDateBox() {
+    const b = boards[currentBoardIdx];
     const dateBox = document.getElementById("dateBox");
     const btnToggle = document.getElementById("btnToggleDate");
-    
-    // ตรวจสอบสถานะว่าถูกซ่อนอยู่หรือไม่
-    if (dateBox.style.display === "none") {
-        dateBox.style.display = "flex"; // สั่งให้แสดงผล
-        btnToggle.innerHTML = "📅 ปิดปฏิทิน";
-        btnToggle.style.background = "#ff4757"; // กลับมาใช้ปุ่มสีแดง
-    } else {
-        dateBox.style.display = "none"; // สั่งให้ซ่อน
-        btnToggle.innerHTML = "📅 เปิดปฏิทิน";
-        btnToggle.style.background = "#3742fa"; // เปลี่ยนปุ่มเป็นสีน้ำเงินเพื่อให้รู้ว่าต้องกดเพื่อเปิด
+    const nextHide = dateBox.style.display !== "none";
+    b.design.hideDate = nextHide;
+    dateBox.style.display = nextHide ? "none" : "flex";
+    if (btnToggle) {
+        btnToggle.innerHTML = nextHide ? "📅 เปิดปฏิทิน" : "📅 ปิดปฏิทิน";
+        btnToggle.style.background = nextHide ? "#3742fa" : "#ff4757";
     }
+    saveAll();
 }
 // ฟังก์ชันเปิด Popup สรุปยอด
 function openSummaryModal() {
@@ -3297,8 +3431,9 @@ function openSummaryModal() {
         });
 
         for (let name in groupedUnpaid) {
-            unpaidHtml += `<div style="padding: 5px 0; border-bottom: 1px dashed #ddd;">
-                <strong>👤 ${name}:</strong> ค้างจ่ายเลข <span style="color:#e74c3c; font-weight:bold;">${groupedUnpaid[name].join(', ')}</span>
+            unpaidHtml += `<div style="padding: 6px 0; border-bottom: 1px dashed #ddd; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div><strong>👤 ${escH(name)}:</strong> ค้างจ่ายเลข <span style="color:#e74c3c; font-weight:bold;">${escH(groupedUnpaid[name].join(', '))}</span></div>
+                <button type="button" onclick="markCustomerAllPaid('${escH(name)}', true)" style="background:#22c55e; color:#fff; border:none; border-radius:10px; padding:4px 10px; font-family:'Kanit'; font-size:0.78rem; font-weight:700; cursor:pointer; white-space:nowrap;">✅ จ่ายครบ</button>
             </div>`;
         }
     }
@@ -3335,18 +3470,19 @@ let groupedAll = {};
                 </span>`
             ).join('');
 
-            // ใช้รูป Default หากไม่ได้ใส่รูปไว้
-            let imgSrc = customer.img && customer.img !== '' ? customer.img : 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+            // ใช้รูป Default แบบออฟไลน์หากไม่ได้ใส่รูปไว้
+            let imgSrc = customer.img && customer.img !== '' ? customer.img : DEFAULT_AVATAR_SVG;
 
             allSalesHtml += `
             <div style="display: flex; align-items: center; background: #fff; padding: 12px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid ${customer.allPaid ? '#2ed573' : '#ff4757'};">
-                <img src="${imgSrc}" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover; margin-right: 15px; border: 2px solid #eee;">
+                <img src="${escH(imgSrc)}" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover; margin-right: 15px; border: 2px solid #eee;">
                 <div style="flex: 1;">
-                    <h5 style="margin: 0 0 5px 0; font-size: 1.1rem; color: #333;">${name}</h5>
+                    <h5 style="margin: 0 0 5px 0; font-size: 1.1rem; color: #333;">${escH(name)}</h5>
                     <div style="margin-bottom: 5px;">${numTags}</div>
-                    <div style="font-size: 0.9rem; color: #555; margin-top:5px;">
-                        ยอดรวม: <strong>${customer.totalP.toLocaleString()}</strong> บาท 
-                        ${customer.allPaid ? '<span style="color:#2ed573; font-weight:bold;">(จ่ายครบ)</span>' : '<span style="color:#ff4757; font-weight:bold;">(มีค้างจ่าย)</span>'}
+                    <div style="font-size: 0.9rem; color: #555; margin-top:5px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                        <span>ยอดรวม: <strong>${customer.totalP.toLocaleString()}</strong> บาท 
+                        ${customer.allPaid ? '<span style="color:#2ed573; font-weight:bold;">(จ่ายครบ)</span>' : '<span style="color:#ff4757; font-weight:bold;">(มีค้างจ่าย)</span>'}</span>
+                        ${customer.allPaid ? '' : `<button type="button" onclick="markCustomerAllPaid('${escH(name)}', true)" style="background:#dcfce7; color:#166534; border:1px solid #86efac; border-radius:10px; padding:3px 10px; font-family:'Kanit'; font-size:0.78rem; font-weight:700; cursor:pointer;">✅ ติ๊กจ่ายครบ</button>`}
                     </div>
                 </div>
             </div>`;
@@ -3436,54 +3572,52 @@ window.onclick = function(event) {
 // ฟังก์ชัน "คัดลอกแผง" (เฉพาะการตกแต่ง จัดวาง และผู้รับเงิน)
 async function copyBoardData() {
     let currentBoard = boards[currentBoardIdx];
+    const designCopy = currentBoard.design ? JSON.parse(JSON.stringify(currentBoard.design)) : {};
+    delete designCopy.bgPath;
+    const sellerCopy = currentBoard.sellerInfo ? JSON.parse(JSON.stringify(currentBoard.sellerInfo)) : {};
+    delete sellerCopy.imagePath;
     
-    // คัดลอกเฉพาะการตกแต่ง (ไม่เอาข้อมูลลูกค้า)
     let dataToCopy = {
-        design: currentBoard.design ? JSON.parse(JSON.stringify(currentBoard.design)) : {},
+        design: designCopy,
         settings: currentBoard.settings ? JSON.parse(JSON.stringify(currentBoard.settings)) : {},
-        customBoxes: currentBoard.customBoxes ? JSON.parse(JSON.stringify(currentBoard.customBoxes)) : [],
-        sellerInfo: currentBoard.sellerInfo ? JSON.parse(JSON.stringify(currentBoard.sellerInfo)) : {}
+        sellerInfo: sellerCopy
     };
 
     let copyString = JSON.stringify(dataToCopy);
 
     try {
-        // สั่งให้คัดลอกลงระบบของมือถือ/คอมพิวเตอร์
         await navigator.clipboard.writeText(copyString);
-        alert("✅ คัดลอกรูปแบบแผงและการตั้งค่าเรียบร้อยแล้ว!\n(นำไปวางในแผงอื่นได้เลย)");
+        mhToast("✅ คัดลอกรูปแบบแผงเรียบร้อยแล้ว!");
     } catch (err) {
-        // 💡 แก้ปัญหา: ถ้ามือถือบล็อกการก๊อปปี้อัตโนมัติ จะมีกล่องขึ้นมาให้ก๊อปปี้เอง
         prompt("⚠️ มือถือไม่สามารถคัดลอกอัตโนมัติได้\nกรุณากดคัดลอก (Copy) โค้ดด้านล่างนี้ด้วยตัวเอง:", copyString);
     }
 }
 
-// ฟังก์ชัน "วางแผง" (เฉพาะการตกแต่ง)
 async function pasteBoardData() {
-    // 💡 แก้ปัญหา: บังคับให้ขึ้น "กล่องข้อความ" เสมอ เพื่อให้ใช้ในมือถือได้ 100%
     let copiedStr = prompt("📥 กรุณาวาง (Paste) โค้ดรูปแบบแผงที่คัดลอกมา ลงในช่องด้านล่างนี้:");
-    
-    // ถ้าผู้ใช้กดยกเลิก หรือไม่ได้วางอะไร ให้หยุดการทำงาน
-    if (!copiedStr || copiedStr.trim() === "") {
-        return; 
-    }
+    if (!copiedStr || copiedStr.trim() === "") return;
 
     try {
         let parsedData = JSON.parse(copiedStr);
         let currentBoard = boards[currentBoardIdx];
 
-        // นำเฉพาะส่วนตกแต่งและการตั้งค่ามาเขียนทับแผงปัจจุบัน (ไม่ทับข้อมูลลูกค้า)
-        if (parsedData.design) currentBoard.design = parsedData.design;
-        if (parsedData.settings) currentBoard.settings = parsedData.settings;
-        if (parsedData.customBoxes) currentBoard.customBoxes = parsedData.customBoxes;
-        if (parsedData.sellerInfo) currentBoard.sellerInfo = parsedData.sellerInfo;
+        if (parsedData.design) {
+            delete parsedData.design.bgPath;
+            currentBoard.design = { ...JSON.parse(JSON.stringify(defaultDesign)), ...parsedData.design };
+            if (!Array.isArray(currentBoard.design.customBoxes)) currentBoard.design.customBoxes = [];
+        }
+        if (Array.isArray(parsedData.customBoxes) && parsedData.customBoxes.length) {
+            currentBoard.design.customBoxes = parsedData.customBoxes;
+        }
+        if (parsedData.settings) currentBoard.settings = { ...defaultSettings, ...parsedData.settings };
+        if (parsedData.sellerInfo) {
+            delete parsedData.sellerInfo.imagePath;
+            currentBoard.sellerInfo = parsedData.sellerInfo;
+        }
 
-        // บันทึกและรีเฟรชหน้าจอ
         if (typeof saveAll === "function") saveAll();
         if (typeof renderBoardUI === "function") renderBoardUI();
-        if (typeof renderGrid === "function") renderGrid();
-        if (typeof renderCustomBoxes === "function") renderCustomBoxes();
-        
-        alert("✅ วางรูปแบบการตกแต่งแผงสำเร็จ!");
+        mhToast("✅ วางรูปแบบการตกแต่งแผงสำเร็จ!");
     } catch (error) {
         alert("❌ ข้อมูลที่วางไม่ถูกต้อง หรือคัดลอกมาไม่ครบ กรุณาลองใหม่!");
     }
@@ -3572,10 +3706,10 @@ function toggleEditMode() {
     </div>
 </div>
 
-<div id="cardSliderOverlay" class="card-slider-overlay">
+<div id="cardSliderOverlay" class="card-slider-overlay" onclick="if(event.target===this)closeCardSlider()">
     <div class="card-slider-container">
         <div class="card-header">
-            <h2>💕 สรุปลูกค้า 💕</h2>
+            <h2>👑 การ์ดสรุปลูกค้า VIP</h2>
             <button class="close-slider-btn" onclick="closeCardSlider()">✖</button>
         </div>
         
@@ -3587,7 +3721,19 @@ function toggleEditMode() {
         
         <div class="seller-section" id="sellerSectionDisplay"></div>
         <div class="slider-dots" id="sliderDots"></div>
-        <button id="btnCardImg" onclick="saveCustomerCardImage()">📸 บันทึกการ์ดนี้เป็นรูป / ส่งต่อ</button>
+        <div class="card-studio-bar">
+            <div class="card-theme-row" id="cardThemeRow">
+                <button type="button" class="ct-pill" data-ct="gold" onclick="pickCardTheme('gold')">👑 ทอง</button>
+                <button type="button" class="ct-pill" data-ct="rose" onclick="pickCardTheme('rose')">🌸 โรส</button>
+                <button type="button" class="ct-pill" data-ct="crimson" onclick="pickCardTheme('crimson')">🧧 แดงทอง</button>
+                <button type="button" class="ct-pill" data-ct="emerald" onclick="pickCardTheme('emerald')">💎 มรกต</button>
+            </div>
+            <input type="text" id="cardFooterQuick" class="card-footer-in" maxlength="90" placeholder="✨ ข้อความท้ายการ์ด (เช่น ขอบคุณที่อุดหนุน · ไลน์ @ร้าน)" onchange="saveQuickCardFooter(this.value)">
+            <div class="card-act-row">
+                <button id="btnCardImg" onclick="saveCustomerCardImage()">📸 บันทึกการ์ด VIP</button>
+                <button type="button" id="btnCardCopy" onclick="copyCustomerSummaryText()">📋 คัดลอกข้อความ</button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -3821,7 +3967,81 @@ async function saveResult(clear) {
     } finally { btn.disabled = false; btn.innerText = "💾 บันทึกผล"; }
 }
 
-// ---------- 📸 การ์ดลูกค้าเป็นรูปภาพ ----------
+// ---------- 📸 การ์ดลูกค้า VIP ความละเอียดสูง (1080px · 4 ธีมหรู · รูปลูกค้า · เหรียญ 3D · ข้อความท้ายการ์ดตั้งเองได้) ----------
+const mhIsMobile = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const MH_CARD_THEMES = {
+    gold: {
+        name: "ทองมหาเฮง", bg1: "#14101c", bg2: "#261d36", cardBg: "#1e1929", border: "#e5b84b", border2: "rgba(246,211,101,0.35)",
+        head1: "#f6d365", head2: "#c98a12", headTxt: "#261700", headSub: "rgba(38,23,0,0.75)",
+        ink: "#fff8e7", muted: "#c4b698", panel: "rgba(255,255,255,0.06)", panelStroke: "rgba(229,184,75,0.28)",
+        paidBg1: "#34d399", paidBg2: "#059669", paidTxt: "#ffffff",
+        unpaidBg1: "#fb7185", unpaidBg2: "#e11d48", unpaidTxt: "#ffffff",
+        winBg1: "#fde047", winBg2: "#d97706", winTxt: "#3b1d00", accent: "#f6d365", dark: true
+    },
+    rose: {
+        name: "โรสโกลด์", bg1: "#ffe5ee", bg2: "#f8d4e8", cardBg: "#ffffff", border: "#e8a5b9", border2: "rgba(232,165,185,0.45)",
+        head1: "#f06595", head2: "#9c36b5", headTxt: "#ffffff", headSub: "rgba(255,255,255,0.88)",
+        ink: "#3a2234", muted: "#8c6d80", panel: "#fff5f9", panelStroke: "#f3c6d7",
+        paidBg1: "#38d9a9", paidBg2: "#12b886", paidTxt: "#ffffff",
+        unpaidBg1: "#ff8787", unpaidBg2: "#fa5252", unpaidTxt: "#ffffff",
+        winBg1: "#ffd43b", winBg2: "#f08c00", winTxt: "#4a2500", accent: "#c2255c", dark: false
+    },
+    crimson: {
+        name: "มงคลแดงทอง", bg1: "#6b0a17", bg2: "#3b040c", cardBg: "#fffdf7", border: "#e5b84b", border2: "rgba(229,184,75,0.5)",
+        head1: "#c9182b", head2: "#8a0c1b", headTxt: "#fff3c4", headSub: "rgba(255,243,196,0.85)",
+        ink: "#3b1218", muted: "#8a5a60", panel: "#fff6e5", panelStroke: "#f0d08a",
+        paidBg1: "#2fb344", paidBg2: "#1e8e3e", paidTxt: "#ffffff",
+        unpaidBg1: "#e03131", unpaidBg2: "#b01c1c", unpaidTxt: "#ffffff",
+        winBg1: "#ffd43b", winBg2: "#e67700", winTxt: "#4a2500", accent: "#c9182b", dark: false
+    },
+    emerald: {
+        name: "มรกตพรีเมียม", bg1: "#073b36", bg2: "#06212b", cardBg: "#ffffff", border: "#2dd4bf", border2: "rgba(45,212,191,0.45)",
+        head1: "#0f766e", head2: "#115e59", headTxt: "#ffffff", headSub: "rgba(204,251,241,0.9)",
+        ink: "#132a27", muted: "#5b7a75", panel: "#f0fdfa", panelStroke: "#99f6e4",
+        paidBg1: "#10b981", paidBg2: "#047857", paidTxt: "#ffffff",
+        unpaidBg1: "#f43f5e", unpaidBg2: "#be123c", unpaidTxt: "#ffffff",
+        winBg1: "#facc15", winBg2: "#d97706", winTxt: "#422006", accent: "#0f766e", dark: false
+    }
+};
+function currentCardThemeKey() {
+    const b = boards[currentBoardIdx];
+    const k = b?.settings?.cardTheme || "gold";
+    return MH_CARD_THEMES[k] ? k : "gold";
+}
+function syncCardToolbar() {
+    const b = boards[currentBoardIdx];
+    const cur = currentCardThemeKey();
+    document.querySelectorAll("#cardThemeRow .ct-pill").forEach(btn => btn.classList.toggle("on", btn.dataset.ct === cur));
+    const inp = document.getElementById("cardFooterQuick");
+    if (inp) inp.value = b?.settings?.cardFooter || "";
+    const T = MH_CARD_THEMES[cur];
+    const hdr = document.querySelector("#cardSliderOverlay .card-header");
+    if (hdr) { hdr.style.background = `linear-gradient(135deg, ${T.head1}, ${T.head2})`; hdr.style.color = T.headTxt; }
+}
+function pickCardTheme(key) {
+    const b = boards[currentBoardIdx]; if (!b || !MH_CARD_THEMES[key]) return;
+    b.settings = b.settings || {}; b.settings.cardTheme = key;
+    saveAll(); syncCardToolbar();
+    mhToast(`🎨 เลือกธีมการ์ด: ${MH_CARD_THEMES[key].name}`);
+}
+function saveQuickCardFooter(val) {
+    const b = boards[currentBoardIdx]; if (!b) return;
+    b.settings = b.settings || {}; b.settings.cardFooter = String(val || "").trim().slice(0, 90);
+    saveAll(); mhToast("✨ บันทึกข้อความท้ายการ์ดแล้ว");
+}
+function mhDrawCover(ctx, img, x, y, w, h) {
+    const ir = img.width / img.height, tr = w / h;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (ir > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; }
+    else { sh = img.width / tr; sy = (img.height - sh) / 2; }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+function mhRoundRect(ctx, x, y, w, h, r) {
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+    const rad = Array.isArray(r) ? r[0] : r;
+    ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
+}
 async function mhLoadImg(src) {
     if (!src) return null;
     try {
@@ -3830,105 +4050,273 @@ async function mhLoadImg(src) {
     } catch (e) { return null; }
 }
 function mhWrap(ctx, text, maxW) {
-    const words = String(text || "").split(/(\s+)/), lines = []; let cur = "";
-    for (const w of words) {
-        if (ctx.measureText(cur + w).width > maxW && cur.trim()) { lines.push(cur.trim()); cur = w.trimStart(); }
-        else cur += w;
-        while (ctx.measureText(cur).width > maxW && cur.length > 1) {   // ภาษาไทยไม่มีช่องว่าง: ตัดตามตัวอักษร
-            let k = cur.length; while (k > 1 && ctx.measureText(cur.slice(0, k)).width > maxW) k--;
-            lines.push(cur.slice(0, k)); cur = cur.slice(k);
+    const rawLines = String(text || "").split(/\r?\n/), lines = [];
+    for (const para of rawLines) {
+        const words = para.split(/(\s+)/); let cur = "";
+        for (const w of words) {
+            if (ctx.measureText(cur + w).width > maxW && cur.trim()) { lines.push(cur.trim()); cur = w.trimStart(); }
+            else cur += w;
+            while (ctx.measureText(cur).width > maxW && cur.length > 1) {
+                let k = cur.length; while (k > 1 && ctx.measureText(cur.slice(0, k)).width > maxW) k--;
+                lines.push(cur.slice(0, k)); cur = cur.slice(k);
+            }
         }
+        if (cur.trim()) lines.push(cur.trim());
     }
-    if (cur.trim()) lines.push(cur.trim());
     return lines;
 }
 async function mhCardCanvas(cust, b) {
-    const W = 720, P = 40, ctx0 = document.createElement("canvas").getContext("2d");
-    const font = (s, w) => `${w || 600} ${s}px Kanit, Prompt, sans-serif`;
+    const T = MH_CARD_THEMES[currentCardThemeKey()];
+    const W = 1080, M = 44, P = 82;
+    const ctx0 = document.createElement("canvas").getContext("2d");
+    const font = (s, w) => `${w || 600} ${s}px 'Kanit', 'Prompt', sans-serif`;
     const nums = cust.numbers.slice().sort();
     const paidOf = (n) => !!b.data[n]?.isPaid;
     const priceOf = (n) => mhMoney(b.data[n]?.price) || mhMoney(b.settings?.price);
-    const total = nums.reduce((a, n) => a + priceOf(n), 0), paid = nums.filter(paidOf).reduce((a, n) => a + priceOf(n), 0);
+    const total = nums.reduce((a, n) => a + priceOf(n), 0);
+    const paid = nums.filter(paidOf).reduce((a, n) => a + priceOf(n), 0);
+    const unpaid = Math.max(0, total - paid);
     const r = b.result || {};
     const wins = mhWinners(b, r.top, r.bottom).filter(w => w.name === cust.name);
-    const qr = await mhLoadImg(b.sellerInfo?.image);
-    // คำนวณความสูง
-    const chipW = nums[0]?.includes("-") ? 150 : 96, perRow = Math.max(1, Math.floor((W - P * 2 + 12) / (chipW + 12)));
+    const [qr, custImg] = await Promise.all([mhLoadImg(b.sellerInfo?.image), mhLoadImg(cust.image)]);
+
+    // คำนวณความสูงอัตโนมัติแบบละเอียด
+    const isWideChip = nums.some(n => String(n).includes("-"));
+    const chipW = isWideChip ? 196 : 126, chipH = 74, gap = 16;
+    const innerW = W - P * 2;
+    const perRow = Math.max(1, Math.floor((innerW + gap) / (chipW + gap)));
     const rows = Math.ceil(nums.length / perRow);
-    ctx0.font = font(26, 500);
-    const sellerLines = mhWrap(ctx0, b.sellerInfo?.text || "", qr ? W - P * 2 - 250 : W - P * 2);
-    const qrH = qr ? 230 : 0, sellerH = (b.sellerInfo?.text || qr) ? Math.max(qrH, sellerLines.length * 36 + 50) + 40 : 0;
-    const H = 170 + 70 + rows * 66 + 30 + 150 + (wins.length ? 60 + wins.length * 40 : 0) + sellerH + 70;
+    const headerH = custImg ? 384 : 276;
+    const numsBlockH = 76 + rows * (chipH + gap) + 46;
+    const perfH = 56;
+    const sumBlockH = 186;
+    const winBlockH = wins.length ? (108 + wins.length * 52 + 24) : 0;
+    ctx0.font = font(30, 600);
+    const sellerLines = mhWrap(ctx0, b.sellerInfo?.text || "", qr ? innerW - 310 : innerW - 20);
+    const qrBox = qr ? 270 : 0;
+    const sellerBlockH = (b.sellerInfo?.text || qr) ? Math.max(qrBox + 34, sellerLines.length * 44 + 84) + 52 : 0;
+    const footerH = 112;
+    const H = M + headerH + numsBlockH + perfH + sumBlockH + winBlockH + sellerBlockH + footerH + M;
+
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const ctx = c.getContext("2d");
-    // พื้น
-    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fff7d6"); g.addColorStop(1, "#ffe0ec");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const rr = (x, y, w, h, rad, fill) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, rad); ctx.fillStyle = fill; ctx.fill(); };
-    rr(16, 16, W - 32, H - 32, 28, "#ffffff");
-    // หัว
-    const hg = ctx.createLinearGradient(0, 0, W, 0); hg.addColorStop(0, "#ff6b6b"); hg.addColorStop(1, "#b84cff");
-    ctx.save(); ctx.beginPath(); ctx.roundRect(16, 16, W - 32, 130, [28, 28, 0, 0]); ctx.fillStyle = hg; ctx.fill(); ctx.restore();
-    ctx.fillStyle = "#fff"; ctx.textAlign = "center";
-    ctx.font = font(24, 500); ctx.fillText(`${b.name}${b.drawDate ? " · งวด " + fmtThaiDate(b.drawDate) : ""}`, W / 2, 62);
-    ctx.font = font(46, 700); ctx.fillText(cust.name, W / 2, 118, W - 80);
-    let y = 200;
-    ctx.textAlign = "left"; ctx.fillStyle = "#666"; ctx.font = font(24, 500);
-    ctx.fillText(`เบอร์ที่ซื้อ (${nums.length})`, P, y); y += 22;
+
+    // 1) พื้นหลังหรู + แสงฟุ้ง
+    const bgG = ctx.createLinearGradient(0, 0, W, H);
+    bgG.addColorStop(0, T.bg1); bgG.addColorStop(1, T.bg2);
+    ctx.fillStyle = bgG; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W * 0.82, 160, 20, W * 0.82, 160, 520);
+    glow.addColorStop(0, "rgba(255,220,120,0.22)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+    // 2) ตัวการ์ดตั๋ว VIP + เงา 3D + ขอบคู่เมทัลลิก
+    const cx = M, cy = M, cw = W - M * 2, ch = H - M * 2;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.34)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 18;
+    mhRoundRect(ctx, cx, cy, cw, ch, 40); ctx.fillStyle = T.cardBg; ctx.fill();
+    ctx.restore();
+    mhRoundRect(ctx, cx, cy, cw, ch, 40); ctx.strokeStyle = T.border; ctx.lineWidth = 4; ctx.stroke();
+
+    // 3) ส่วนหัวการ์ด VIP
+    ctx.save();
+    mhRoundRect(ctx, cx, cy, cw, headerH, [40, 40, 0, 0]);
+    const hg = ctx.createLinearGradient(cx, cy, cx + cw, cy + headerH);
+    hg.addColorStop(0, T.head1); hg.addColorStop(1, T.head2);
+    ctx.fillStyle = hg; ctx.fill();
+    ctx.clip();
+    // วงแสงตกแต่งบนหัวการ์ด
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.beginPath(); ctx.arc(cx + cw - 40, cy + 30, 170, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 50, cy + headerH - 10, 120, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // ป้ายชื่อแผง + งวด
+    const boardMeta = `🎰 ${b.name}${b.drawDate ? "  ·  งวด " + fmtThaiDate(b.drawDate) : ""}`;
+    ctx.font = font(26, 600);
+    const pillW = Math.min(cw - 90, ctx.measureText(boardMeta).width + 54);
+    mhRoundRect(ctx, (W - pillW) / 2, cy + 28, pillW, 48, 24);
+    ctx.fillStyle = T.dark ? "rgba(0,0,0,0.16)" : "rgba(255,255,255,0.22)"; ctx.fill();
+    ctx.fillStyle = T.headTxt; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(boardMeta, W / 2, cy + 53, pillW - 24);
+
+    // รูปลูกค้า (ถ้ามี) ในกรอบขอบทอง 3D
+    let nameY = cy + 138;
+    if (custImg) {
+        const avS = 148, avX = (W - avS) / 2, avY = cy + 92;
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+        ctx.beginPath(); ctx.arc(W / 2, avY + avS / 2, avS / 2 + 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath(); ctx.arc(W / 2, avY + avS / 2, avS / 2, 0, Math.PI * 2); ctx.clip();
+        mhDrawCover(ctx, custImg, avX, avY, avS, avS);
+        ctx.restore();
+        nameY = avY + avS + 44;
+    }
+
+    // ชื่อลูกค้า + ป้ายสถานะ
+    ctx.fillStyle = T.headTxt; ctx.font = font(52, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(cust.name, W / 2, nameY, cw - 100);
+
+    const statusLabel = wins.length ? "🏆 ถูกรางวัล!" : unpaid === 0 ? "✅ ชำระครบแล้ว" : `⏳ รอชำระ ฿${mhFmt(unpaid)}`;
+    ctx.font = font(24, 700);
+    const stW = ctx.measureText(statusLabel).width + 44;
+    mhRoundRect(ctx, (W - stW) / 2, nameY + 34, stW, 42, 21);
+    ctx.fillStyle = wins.length ? "#fef08a" : unpaid === 0 ? "#dcfce7" : "#ffe4e6"; ctx.fill();
+    ctx.fillStyle = wins.length ? "#854d0e" : unpaid === 0 ? "#166534" : "#9f1239";
+    ctx.fillText(statusLabel, W / 2, nameY + 56);
+
+    // 4) รายการเม็ดเบอร์ 3D
+    let y = cy + headerH + 46;
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = T.ink; ctx.font = font(30, 700);
+    ctx.fillText(`🎟️ เบอร์ที่ซื้อทั้งหมด (${nums.length} เบอร์)`, P, y);
+    ctx.textAlign = "right"; ctx.fillStyle = T.muted; ctx.font = font(22, 500);
+    ctx.fillText("🟢 จ่ายแล้ว   🔴 ค้างจ่าย" + (wins.length ? "   🟡 ถูกรางวัล" : ""), W - P, y - 2);
+    y += 28;
+
+    const totalRowW = Math.min(nums.length, perRow) * chipW + (Math.min(nums.length, perRow) - 1) * gap;
+    const startX = P + Math.max(0, (innerW - totalRowW) / 2);
     nums.forEach((n, i) => {
-        const col = i % perRow, row = Math.floor(i / perRow), x = P + col * (chipW + 12), yy = y + row * 66;
-        const win = wins.some(w => w.num === n);
-        rr(x, yy, chipW, 54, 27, win ? "#ffd32a" : paidOf(n) ? "#d1f7e2" : "#ffe1e1");
-        ctx.fillStyle = win ? "#7a4b00" : paidOf(n) ? "#14804a" : "#c0392b"; ctx.font = font(30, 700); ctx.textAlign = "center";
-        ctx.fillText(n, x + chipW / 2, yy + 38); ctx.textAlign = "left";
+        const col = i % perRow, row = Math.floor(i / perRow);
+        const rowCount = row === rows - 1 ? (nums.length - row * perRow) : perRow;
+        const rW = rowCount * chipW + (rowCount - 1) * gap;
+        const rx = P + (innerW - rW) / 2 + col * (chipW + gap);
+        const ry = y + row * (chipH + gap);
+        const isWin = wins.some(w => w.num === n), isPaid = paidOf(n);
+        const cg = ctx.createLinearGradient(rx, ry, rx, ry + chipH);
+        cg.addColorStop(0, isWin ? T.winBg1 : isPaid ? T.paidBg1 : T.unpaidBg1);
+        cg.addColorStop(1, isWin ? T.winBg2 : isPaid ? T.paidBg2 : T.unpaidBg2);
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.18)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+        mhRoundRect(ctx, rx, ry, chipW, chipH, 24); ctx.fillStyle = cg; ctx.fill();
+        ctx.restore();
+        // ไฮไลต์เงาวาวด้านบนเม็ดเบอร์
+        mhRoundRect(ctx, rx + 8, ry + 5, chipW - 16, 16, 8);
+        ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.fill();
+        ctx.fillStyle = isWin ? T.winTxt : isPaid ? T.paidTxt : T.unpaidTxt;
+        ctx.font = font(isWideChip ? 34 : 38, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText((isWin ? "👑" : "") + n, rx + chipW / 2, ry + chipH / 2 + 2);
     });
-    y += rows * 66 + 20;
-    ctx.fillStyle = "#999"; ctx.font = font(20, 400); ctx.fillText("🟩 จ่ายแล้ว   🟥 ยังไม่จ่าย" + (wins.length ? "   🟨 ถูกรางวัล" : ""), P, y); y += 30;
-    // ยอด
-    rr(P, y, W - P * 2, 120, 20, "#f7f3ff");
-    ctx.fillStyle = "#555"; ctx.font = font(26, 500); ctx.fillText("ยอดรวม", P + 24, y + 48); ctx.fillText(total - paid > 0 ? "ค้างจ่าย" : "สถานะ", P + 24, y + 96);
-    ctx.textAlign = "right"; ctx.fillStyle = "#2f3542"; ctx.font = font(38, 700); ctx.fillText(`฿${mhFmt(total)}`, W - P - 24, y + 50);
-    ctx.fillStyle = total - paid > 0 ? "#e74c3c" : "#27ae60"; ctx.font = font(30, 700);
-    ctx.fillText(total - paid > 0 ? `฿${mhFmt(total - paid)}` : "✅ จ่ายครบแล้ว", W - P - 24, y + 98); ctx.textAlign = "left";
-    y += 150;
+    y += rows * (chipH + gap) + 34;
+
+    // 5) รอยปรุตั๋ว VIP (Ticket Perforation)
+    ctx.save();
+    ctx.setLineDash([12, 10]); ctx.strokeStyle = T.border2; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx + 34, y); ctx.lineTo(cx + cw - 34, y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = T.bg2;
+    ctx.beginPath(); ctx.arc(cx, y, 22, -Math.PI / 2, Math.PI / 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + cw, y, 22, Math.PI / 2, Math.PI * 1.5); ctx.fill();
+    ctx.restore();
+    y += 42;
+
+    // 6) กล่องสรุปยอดเงิน
+    mhRoundRect(ctx, P, y, innerW, 156, 26);
+    ctx.fillStyle = T.panel; ctx.fill();
+    ctx.strokeStyle = T.panelStroke; ctx.lineWidth = 2; ctx.stroke();
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left"; ctx.fillStyle = T.muted; ctx.font = font(28, 600);
+    ctx.fillText("ยอดรวมทั้งหมด", P + 32, y + 52);
+    ctx.fillText(unpaid > 0 ? "ยอดค้างชำระ" : "สถานะการชำระเงิน", P + 32, y + 112);
+    ctx.textAlign = "right"; ctx.fillStyle = T.ink; ctx.font = font(46, 800);
+    ctx.fillText(`฿${mhFmt(total)}`, W - P - 32, y + 52);
+    ctx.fillStyle = unpaid > 0 ? "#fb7185" : "#22c55e"; ctx.font = font(34, 800);
+    ctx.fillText(unpaid > 0 ? `฿${mhFmt(unpaid)}` : "✅ จ่ายครบแล้ว", W - P - 32, y + 112);
+    y += 186;
+
+    // 7) กล่องผู้ถูกรางวัล (ถ้ามี)
     if (wins.length) {
-        ctx.fillStyle = "#b37400"; ctx.font = font(28, 700); ctx.fillText(`🏆 ถูกรางวัล (บน ${r.top || "-"} · ล่าง ${r.bottom || "-"})`, P, y); y += 44;
-        ctx.font = font(26, 500); ctx.fillStyle = "#333";
-        wins.forEach(w => { ctx.fillText(`• ${w.num} ถูก${w.kind}  รับ ฿${mhFmt(w.pay)}`, P + 10, y); y += 40; });
-        y += 16;
+        const wbH = 88 + wins.length * 52;
+        const wg = ctx.createLinearGradient(P, y, W - P, y + wbH);
+        wg.addColorStop(0, "#fef08a"); wg.addColorStop(1, "#f59e0b");
+        mhRoundRect(ctx, P, y, innerW, wbH, 26); ctx.fillStyle = wg; ctx.fill();
+        ctx.textAlign = "left"; ctx.fillStyle = "#451a03"; ctx.font = font(32, 800);
+        ctx.fillText(`🏆 ยินดีด้วย! ถูกรางวัล (บน ${r.top || "-"} · ล่าง ${r.bottom || "-"})`, P + 30, y + 46);
+        ctx.font = font(28, 700);
+        wins.forEach((w, idx) => {
+            ctx.fillText(`✨ เบอร์ ${w.num} ถูก${w.kind}  รับรางวัล ฿${mhFmt(w.pay)}`, P + 36, y + 96 + idx * 50);
+        });
+        y += wbH + 28;
     }
-    // ผู้รับเงิน
+
+    // 8) โซนผู้รับเงิน / QR Code ชัดเจนสแกนง่าย
     if (b.sellerInfo?.text || qr) {
-        ctx.strokeStyle = "#eee"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P, y - 10); ctx.lineTo(W - P, y - 10); ctx.stroke();
-        let tx = P;
-        if (qr) { const s = Math.min(220 / qr.width, 220 / qr.height); ctx.drawImage(qr, P, y + 6, qr.width * s, qr.height * s); tx = P + 250; }
-        ctx.fillStyle = "#888"; ctx.font = font(22, 500); ctx.fillText("ชำระเงิน / ผู้รับเงิน", tx, y + 34);
-        ctx.fillStyle = b.sellerInfo?.color || "#333"; ctx.font = font(26, 600);
-        sellerLines.forEach((l, i) => ctx.fillText(l, tx, y + 76 + i * 36));
-        y += sellerH;
+        mhRoundRect(ctx, P, y, innerW, sellerBlockH - 26, 26);
+        ctx.fillStyle = T.panel; ctx.fill();
+        ctx.strokeStyle = T.panelStroke; ctx.lineWidth = 2; ctx.stroke();
+        let tx = P + 30;
+        if (qr) {
+            const qx = P + 24, qy = y + 20, qs = 232;
+            ctx.save();
+            ctx.shadowColor = "rgba(0,0,0,0.16)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+            mhRoundRect(ctx, qx, qy, qs, qs, 20); ctx.fillStyle = "#ffffff"; ctx.fill();
+            ctx.restore();
+            const pad = 12, sc = Math.min((qs - pad * 2) / qr.width, (qs - pad * 2) / qr.height);
+            const dw = qr.width * sc, dh = qr.height * sc;
+            ctx.drawImage(qr, qx + (qs - dw) / 2, qy + (qs - dh) / 2, dw, dh);
+            ctx.textAlign = "center"; ctx.fillStyle = T.muted; ctx.font = font(20, 600);
+            ctx.fillText("สแกน QR ชำระเงิน", qx + qs / 2, qy + qs + 24);
+            tx = qx + qs + 30;
+        }
+        ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = T.accent; ctx.font = font(24, 700);
+        ctx.fillText("💳 ช่องทางชำระเงิน / ผู้รับเงิน", tx, y + 52);
+        ctx.fillStyle = T.dark ? "#fff8e7" : (b.sellerInfo?.color || T.ink);
+        ctx.font = font(30, 600);
+        sellerLines.forEach((l, i) => ctx.fillText(l, tx, y + 100 + i * 44));
+        y += sellerBlockH;
     }
-    ctx.fillStyle = "#bbb"; ctx.font = font(18, 400); ctx.textAlign = "center";
-    ctx.fillText("ขอบคุณที่อุดหนุน 🙏 · มหาเฮง 999", W / 2, H - 40);
+
+    // 9) ข้อความท้ายการ์ด (ตั้งเองได้!)
+    const footerTxt = (b.settings?.cardFooter || "").trim() || "ขอบคุณที่อุดหนุน 🙏 · มหาเฮง 999";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = T.muted; ctx.font = font(26, 600);
+    ctx.fillText(footerTxt, W / 2, cy + ch - 46, cw - 80);
     return c;
 }
 async function saveCustomerCardImage() {
     const cust = summaryCustomers?.[currentSlideIndex], b = boards[currentBoardIdx];
     if (!cust || !b) return;
-    const btn = document.getElementById("btnCardImg"); btn.disabled = true; btn.innerText = "กำลังสร้างรูป...";
+    const btn = document.getElementById("btnCardImg"); btn.disabled = true; btn.innerText = "⏳ กำลังสร้างการ์ด VIP...";
     try {
         try { await document.fonts.ready; } catch (e) {}
         const c = await mhCardCanvas(cust, b);
         const blob = await new Promise(res => c.toBlob(res, "image/png"));
-        const file = new File([blob], `การ์ด-${cust.name}.png`.replace(/[\\/:*?"<>|]/g, ""), { type: "image/png" });
+        const safeName = `การ์ด-${cust.name}.png`.replace(/[\\/:*?"<>|]/g, "");
+        const file = new File([blob], safeName, { type: "image/png" });
         window.__mhLastCard = c.toDataURL("image/png").length;
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        if (mhIsMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
             try { await navigator.share({ files: [file], title: `การ์ดของ ${cust.name}` }); return; } catch (e) { if (e.name === "AbortError") return; }
         }
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name;
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        mhToast("📸 บันทึกรูปการ์ดแล้ว");
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = safeName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        mhToast("📸 บันทึกการ์ด VIP เรียบร้อยแล้ว!");
     } catch (e) { alert("สร้างรูปไม่สำเร็จ: " + (e.message || e)); }
-    finally { btn.disabled = false; btn.innerText = "📸 บันทึกการ์ดนี้เป็นรูป / ส่งต่อ"; }
+    finally { btn.disabled = false; btn.innerText = "📸 บันทึกการ์ด VIP"; }
+}
+async function copyCustomerSummaryText() {
+    const cust = summaryCustomers?.[currentSlideIndex], b = boards[currentBoardIdx];
+    if (!cust || !b) return;
+    const nums = cust.numbers.slice().sort();
+    const priceOf = (n) => mhMoney(b.data[n]?.price) || mhMoney(b.settings?.price);
+    const total = nums.reduce((a, n) => a + priceOf(n), 0);
+    const paid = nums.filter(n => b.data[n]?.isPaid).reduce((a, n) => a + priceOf(n), 0);
+    const unpaid = Math.max(0, total - paid);
+    const footer = (b.settings?.cardFooter || "").trim() || "ขอบคุณที่อุดหนุน 🙏";
+    const lines = [
+        `🎰 ${b.name}${b.drawDate ? " (งวด " + fmtThaiDate(b.drawDate) + ")" : ""}`,
+        `👤 คุณ ${cust.name}`,
+        `🎟️ เบอร์ที่ซื้อ (${nums.length}): ${nums.join(", ")}`,
+        `💰 ยอดรวม: ฿${mhFmt(total)} · ${unpaid === 0 ? "✅ ชำระครบแล้ว" : "⏳ ค้างชำระ ฿" + mhFmt(unpaid)}`,
+        b.sellerInfo?.text ? `💳 ${b.sellerInfo.text}` : "",
+        footer
+    ].filter(Boolean).join("\n");
+    try { await navigator.clipboard.writeText(lines); mhToast("📋 คัดลอกข้อความสรุปลูกค้าแล้ว!"); }
+    catch (e) { prompt("คัดลอกข้อความสรุป:", lines); }
 }
 
 // ---------- 👤 รูปโปรไฟล์ (บัญชีเดียวกับ DarkChat) ----------
@@ -4139,6 +4527,245 @@ function paintTiles() {
     wrap("toggleFilterBooked", paintTiles);
     const ra = window.renderBoardUI; if (typeof ra === "function" && !ra.__mh) wrap("renderBoardUI", () => { paintTiles(); mhPaintResult(); });
 })();
+
+// ---------- ⚡ แถบสถิติด่วน · จองหลายเบอร์ · ติ๊กจ่ายครบทั้งคน · คัดลอกเบอร์ว่าง · เซฟรูปแผงทั้งแผง ----------
+function boardAllNumbers(b) {
+    const mode = b?.displayMode || 0;
+    if (mode === 1) return ["00-09","10-19","20-29","30-39","40-49","50-59","60-69","70-79","80-89","90-99"];
+    if (mode === 2) return ["00-11","22-33","44-55","66-77","88-99","01-10","02-20","03-30","04-40","05-50","06-60","07-70","08-80","09-90","12-21","13-31","14-41","15-51","16-61","17-71","18-81","19-91","23-32","24-42","25-52","26-62","27-72","28-82","29-92","34-43","35-53","36-63","37-73","38-83","39-93","45-54","46-64","47-74","48-84","49-94","56-65","57-75","58-85","59-95","67-76","68-86","69-96","78-87","79-97","89-98"];
+    return Array.from({ length: 100 }, (_, i) => String(i).padStart(2, "0"));
+}
+
+function updateLiveStatsBar() {
+    const b = boards[currentBoardIdx]; if (!b) return;
+    const allNums = boardAllNumbers(b), totalN = allNums.length;
+    const data = b.data || {};
+    let sold = 0, paidBaht = 0, unpaidBaht = 0;
+    allNums.forEach(n => {
+        const it = data[n];
+        if (it) {
+            sold++;
+            const p = mhMoney(it.price) || mhMoney(b.settings?.price);
+            if (it.isPaid) paidBaht += p; else unpaidBaht += p;
+        }
+    });
+    const elSold = document.getElementById("lsSold"), elLeft = document.getElementById("lsLeft");
+    const elPaid = document.getElementById("lsPaid"), elUnpaid = document.getElementById("lsUnpaid"), elFill = document.getElementById("lsFill");
+    if (elSold) elSold.textContent = `${sold}/${totalN}`;
+    if (elLeft) elLeft.textContent = String(Math.max(0, totalN - sold));
+    if (elPaid) elPaid.textContent = `฿${mhFmt(paidBaht)}`;
+    if (elUnpaid) elUnpaid.textContent = `฿${mhFmt(unpaidBaht)}`;
+    if (elFill) elFill.style.width = `${Math.min(100, Math.round((sold / Math.max(1, totalN)) * 100))}%`;
+}
+
+function updateBulkBar() {
+    const bar = document.getElementById("bulkActionBar"), txt = document.getElementById("bulkCountTxt");
+    const btn = document.getElementById("btnBulkMode");
+    if (btn) btn.classList.toggle("on", bulkMode);
+    if (bar) bar.classList.toggle("show", bulkMode);
+    if (txt) txt.textContent = bulkSelected.size ? `เลือกแล้ว ${bulkSelected.size} เบอร์: ${[...bulkSelected].sort().slice(0, 6).join(", ")}${bulkSelected.size > 6 ? "…" : ""}` : "👆 แตะเลือกหลายเบอร์บนแผงได้เลย";
+}
+
+function toggleBulkMode(force) {
+    bulkMode = force !== undefined ? !!force : !bulkMode;
+    bulkSelected.clear();
+    if (bulkMode && isEditMode) toggleEditMode();
+    updateBulkBar();
+    renderGrid();
+    if (bulkMode) mhToast("⚡ โหมดจองหลายเบอร์: แตะเลือกเบอร์ที่ต้องการได้เลย");
+}
+
+function openBulkBookingModal() {
+    if (!bulkSelected.size) { mhToast("กรุณาแตะเลือกอย่างน้อย 1 เบอร์ก่อน", true); return; }
+    openBookingNew([...bulkSelected]);
+}
+
+function markCustomerAllPaid(name, fromSummary = false) {
+    const b = boards[currentBoardIdx]; if (!b || !name) return;
+    let cnt = 0;
+    Object.values(b.data || {}).forEach(it => {
+        if (it && it.name === name && !it.isPaid) { it.isPaid = true; cnt++; }
+    });
+    if (!cnt) return;
+    saveAll(); updateAdminTable();
+    if (fromSummary && document.getElementById("summaryModal").style.display === "flex") openSummaryModal();
+    if (document.getElementById("cardSliderOverlay").style.display === "flex") {
+        const curIdx = currentSlideIndex;
+        openCardSlider();
+        if (curIdx < summaryCustomers.length) goToSlide(curIdx);
+    }
+    mhToast(`✅ ติ๊กจ่ายครบ ${cnt} เบอร์ให้คุณ ${name} แล้ว`);
+}
+
+async function copyFreeNumbers() {
+    const b = boards[currentBoardIdx]; if (!b) return;
+    const all = boardAllNumbers(b);
+    const free = all.filter(n => !b.data?.[n]);
+    if (!free.length) { mhToast("🎉 เต็มแผงแล้ว ไม่มีเบอร์ว่าง!"); return; }
+    const text = [
+        `🔥 ${b.name}${b.drawDate ? " (งวด " + fmtThaiDate(b.drawDate) + ")" : ""}`,
+        `✨ เหลือว่าง ${free.length}/${all.length} เบอร์ (เบอร์ละ ฿${b.settings?.price || "40"})`,
+        free.join(", "),
+        "📩 สนใจเบอร์ไหนทักจองได้เลยครับ/ค่ะ!"
+    ].join("\n");
+    try { await navigator.clipboard.writeText(text); mhToast(`📋 คัดลอกเบอร์ว่าง ${free.length} เบอร์แล้ว!`); }
+    catch (e) { prompt("คัดลอกรายการเบอร์ว่าง:", text); }
+}
+
+async function exportBoardImage() {
+    const b = boards[currentBoardIdx]; if (!b) return;
+    const btn = document.getElementById("btnExportBoard");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังวาดแผง..."; }
+    try {
+        try { await document.fonts.ready; } catch (e) {}
+        const W = 1000, H = 1250;
+        const c = document.createElement("canvas"); c.width = W; c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+
+        // 1) พื้นหลังแผง
+        const d = b.design || defaultDesign;
+        const bgImg = await mhLoadImg(d.bgImage || "bg.jpg");
+        if (bgImg) {
+            const sz = d.bgSize || "100% 100%";
+            if (sz === "cover") mhDrawCover(ctx, bgImg, 0, 0, W, H);
+            else if (sz === "contain") {
+                const sc = Math.min(W / bgImg.width, H / bgImg.height);
+                ctx.drawImage(bgImg, (W - bgImg.width * sc) / 2, 0, bgImg.width * sc, bgImg.height * sc);
+            } else ctx.drawImage(bgImg, 0, 0, W, H);
+        }
+
+        // 2) ตารางเลข (พิกัดเดียวกับ CSS: top 33.5%, left 4.5%, width 91%, height 61%)
+        const gx = W * 0.045, gy = H * 0.335, gw = W * 0.91, gh = H * 0.61;
+        const all = boardAllNumbers(b), mode = b.displayMode || 0;
+        const visible = isFiltered ? all.filter(n => !b.data?.[n]) : all;
+        const cols = isFiltered ? Math.max(1, Math.min(mode === 1 ? 2 : mode === 2 ? 5 : 10, Math.ceil(Math.sqrt(visible.length || 1)))) : (mode === 1 ? 2 : mode === 2 ? 5 : 10);
+        const rows = Math.max(1, Math.ceil(visible.length / cols));
+        const gap = mode === 1 ? 12 : 7;
+        const cellW = (gw - gap * (cols - 1)) / cols, cellH = (gh - gap * (rows - 1)) / rows;
+        const rad = d.gridShape === "50%" ? Math.min(cellW, cellH) / 2 : (parseFloat(d.gridShape) || 12);
+        const labelTxt = d.labelTextContent || "จองแล้ว";
+        const res = b.result || {};
+
+        visible.forEach((n, idx) => {
+            const col = idx % cols, row = Math.floor(idx / cols);
+            const x = gx + col * (cellW + gap), y = gy + row * (cellH + gap);
+            const booked = !!b.data?.[n];
+            const isWin = (res.top && mhHit(n, mode, res.top)) || (res.bottom && mhHit(n, mode, res.bottom));
+            ctx.save();
+            if (!booked && +d.shadow > 0) {
+                ctx.shadowColor = d.shadowDark || "rgba(0,0,0,0.22)";
+                ctx.shadowBlur = Math.min(18, (+d.shadow || 4) * 1.6);
+                ctx.shadowOffsetX = (+d.shadow || 4) * 0.5; ctx.shadowOffsetY = (+d.shadow || 4) * 0.5;
+            }
+            mhRoundRect(ctx, x, y, cellW, cellH, rad);
+            if (booked) ctx.fillStyle = "#e0e0e0";
+            else {
+                const g = ctx.createLinearGradient(x, y, x + cellW, y + cellH);
+                g.addColorStop(0, d.bg1 || "#ffffff"); g.addColorStop(1, d.bg2 || "#f0f0f0");
+                ctx.fillStyle = g;
+            }
+            ctx.fill();
+            ctx.restore();
+            if (isWin) { mhRoundRect(ctx, x, y, cellW, cellH, rad); ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4; ctx.stroke(); }
+            else if (+d.borderWidth > 0) { mhRoundRect(ctx, x, y, cellW, cellH, rad); ctx.strokeStyle = d.border || "rgba(0,0,0,0.1)"; ctx.lineWidth = +d.borderWidth; ctx.stroke(); }
+
+            // ตัวเลข
+            const fSize = Math.min(cellH * 0.52, cellW * (mode === 0 ? 0.56 : 0.28), (+d.gridSize || 1.6) * 20);
+            ctx.font = `${d.gridWeight || 900} ${Math.round(fSize)}px ${d.gridFont || "'Kanit', sans-serif"}`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.save();
+            if (booked) ctx.globalAlpha = 0.22;
+            if (!booked && +d.gridStrokeWidth > 0 && d.gridStroke && d.gridStroke !== "transparent") {
+                ctx.strokeStyle = d.gridStroke; ctx.lineWidth = (+d.gridStrokeWidth) * 2;
+                ctx.strokeText(n, x + cellW / 2, y + cellH / 2 + 1);
+            }
+            ctx.fillStyle = booked ? "#777" : (d.gridColor || "#333");
+            ctx.fillText(n, x + cellW / 2, y + cellH / 2 + 1);
+            ctx.restore();
+
+            // ป้ายจองแล้ว
+            if (booked) {
+                ctx.save();
+                ctx.translate(x + cellW / 2, y + cellH / 2);
+                ctx.rotate(-15 * Math.PI / 180);
+                const sc = (+d.labelScale || 1);
+                const lf = Math.max(11, Math.round(13 * sc));
+                ctx.font = `900 ${lf}px 'Kanit', sans-serif`;
+                const tw = ctx.measureText(labelTxt).width + 14, th = lf + 10;
+                mhRoundRect(ctx, -tw / 2, -th / 2, tw, th, d.labelShape === "50px" ? th / 2 : (parseFloat(d.labelShape) || 6));
+                ctx.fillStyle = d.labelBg || "#ff4757"; ctx.fill();
+                ctx.fillStyle = d.labelText || "#ffffff";
+                ctx.fillText(labelTxt, 0, 1);
+                ctx.restore();
+            }
+        });
+
+        // 3) กล่องลอย (ราคา · วันที่ · ข้อความที่เพิ่มเอง)
+        const wrapRect = document.getElementById("gameWrapper").getBoundingClientRect();
+        const scaleX = W / Math.max(300, wrapRect.width || 800), scaleY = H / Math.max(375, wrapRect.height || 1000);
+        const drawFloatBox = (el, text, conf, prefix) => {
+            if (!el || el.style.display === "none") return;
+            const x = (parseFloat(el.style.left) || 0) / 100 * W;
+            const y = (parseFloat(el.style.top) || 0) / 100 * H;
+            const bw = Math.max(70, el.offsetWidth * scaleX), bh = Math.max(44, el.offsetHeight * scaleY);
+            const bg1 = conf[prefix + "Bg"] || "transparent", bg2 = conf[prefix + "Bg2"] || bg1;
+            const op = conf[prefix + "Opacity"] !== undefined ? conf[prefix + "Opacity"] : 100;
+            ctx.save();
+            if (bg1 !== "transparent") {
+                mhRoundRect(ctx, x, y, bw, bh, 12);
+                if (bg1.startsWith("#") && bg2.startsWith("#")) {
+                    const lg = ctx.createLinearGradient(x, y, x, y + bh);
+                    lg.addColorStop(0, hexToRgba(bg1, op)); lg.addColorStop(1, hexToRgba(bg2, op));
+                    ctx.fillStyle = lg;
+                } else { ctx.globalAlpha = op / 100; ctx.fillStyle = bg1; }
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            if (conf[prefix + "BorderOn"]) { mhRoundRect(ctx, x, y, bw, bh, 12); ctx.strokeStyle = conf[prefix + "Border"] || "#000"; ctx.lineWidth = (+conf[prefix + "BorderW"] || 2) * scaleX; ctx.stroke(); }
+            const fs = Math.round((+conf[prefix + "Size"] || 1.8) * 16 * scaleX);
+            ctx.font = `${conf[prefix + "Weight"] || 900} ${fs}px ${conf[prefix + "Font"] || "'Kanit', sans-serif"}`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            if (+conf[prefix + "StrokeWidth"] > 0 && conf[prefix + "Stroke"] && conf[prefix + "Stroke"] !== "transparent") {
+                ctx.strokeStyle = conf[prefix + "Stroke"]; ctx.lineWidth = (+conf[prefix + "StrokeWidth"]) * 2 * scaleX;
+                ctx.strokeText(text, x + bw / 2, y + bh / 2);
+            }
+            ctx.fillStyle = conf[prefix + "Color"] || "#333";
+            ctx.fillText(text, x + bw / 2, y + bh / 2);
+            ctx.restore();
+        };
+        drawFloatBox(document.getElementById("box-price"), b.settings?.price || "", d, "p");
+        (d.customBoxes || []).forEach((cb, i) => {
+            const el = document.querySelector(`.custom-box[data-type="c-${i}"]`);
+            drawFloatBox(el, cb.text || "", cb, "");
+        });
+        const dateEl = document.getElementById("dateBox");
+        if (dateEl && !d.hideDate) {
+            const dx = (parseFloat(dateEl.style.left) || 48.5) / 100 * W;
+            const dy = (parseFloat(dateEl.style.top) || 25.5) / 100 * H;
+            const dw = Math.max(120, dateEl.offsetWidth * scaleX), dh = Math.max(46, dateEl.offsetHeight * scaleY);
+            mhRoundRect(ctx, dx, dy, dw, dh, dh / 2);
+            ctx.fillStyle = "#ff4757"; ctx.fill();
+            ctx.strokeStyle = "#b33939"; ctx.lineWidth = 3; ctx.stroke();
+            ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.round(16 * scaleX)}px 'Kanit', sans-serif`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(document.getElementById("dateDisplay").textContent || "งวดวันที่", dx + dw / 2, dy + dh / 2);
+        }
+
+        const blob = await new Promise(res => c.toBlob(res, "image/png"));
+        const fname = `${b.name}${b.drawDate ? "-" + b.drawDate : ""}.png`.replace(/[\\/:*?"<>|]/g, "");
+        const file = new File([blob], fname, { type: "image/png" });
+        if (mhIsMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: b.name }); return; } catch (e) { if (e.name === "AbortError") return; }
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        mhToast("📸 บันทึกรูปแผงหวยเรียบร้อยแล้ว!");
+    } catch (e) { alert("สร้างรูปแผงไม่สำเร็จ: " + (e.message || e)); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = "📸 เซฟรูปแผง"; } }
+}
 
 // ---------- โหมดทดลอง (?demo) ----------
 window.__mhDemoRpc = {

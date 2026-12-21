@@ -1,0 +1,19 @@
+{
+  "name": "มหาเฮง 999 — ระบบจัดการแผงหวย",
+  "short_name": "มหาเฮง 999",
+  "description": "ระบบจัดการแผงหวย 00-99 การ์ดลูกค้า VIP สรุปยอด ใส่ผลรางวัล และซิงก์คลาวด์",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#c9961a",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
