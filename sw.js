@@ -2,7 +2,7 @@
 // เปิดจากไฟล์ในเครื่องทันที แล้วโหลดตัวใหม่เก็บไว้เบื้องหลัง (เปิดครั้งหน้าได้ตัวใหม่)
 // ข้อมูลจาก Supabase / Google ไม่เก็บ (ดึงสดเสมอ) · ออฟไลน์ = ใช้ไฟล์ในเครื่อง
 // อัปเดตแอป: เปลี่ยนเลข VERSION ทุกครั้งที่อัปโหลดไฟล์ใหม่
-const VERSION = 'mh-v3';
+const VERSION = 'mh-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'nm-login.css', 'nm-login.js'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

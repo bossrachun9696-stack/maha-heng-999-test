@@ -743,6 +743,53 @@
 .cust-status-pill.paid { background: #dcfce7; color: #166534; }
 .cust-status-pill.unpaid { background: #ffe4e6; color: #9f1239; }
 .mark-paid-mini { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: none; border-radius: 20px; padding: 7px 14px; font-family: 'Kanit'; font-size: 0.82rem; font-weight: 700; cursor: pointer; margin-top: -8px; margin-bottom: 6px; box-shadow: 0 3px 8px rgba(22,163,74,0.28); }
+
+/* ---------- 🖼️ VIP CARD PREVIEW MODAL & SUPABASE BACKGROUND LIBRARY ---------- */
+#vipPreviewModal { z-index: 10050; }
+.vip-prev-box { max-width: 440px; width: 94%; max-height: 92vh; padding: 14px; border-radius: 24px; background: #17131f; color: #fff; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 64px rgba(0,0,0,0.55); border: 1px solid rgba(246,211,101,0.32); overflow: hidden; }
+.vip-prev-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vip-prev-head h3 { margin: 0; font-size: 1.05rem; color: #fde68a; font-family: 'Kanit'; }
+.vip-prev-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-weight: 700; cursor: pointer; }
+.vip-prev-stage { flex: 1; min-height: 240px; max-height: 58vh; overflow: auto; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); border-radius: 16px; padding: 10px; }
+.vip-prev-stage img { max-width: 100%; max-height: 54vh; width: auto; height: auto; border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); display: block; }
+.vip-prev-loading { color: #fde68a; font-family: 'Kanit'; font-size: 0.95rem; padding: 36px 12px; text-align: center; }
+.vip-prev-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.vip-prev-themes .ct-pill { background: rgba(255,255,255,0.08); color: #f3ece0; border-color: rgba(255,255,255,0.16); padding: 6px 4px; font-size: 0.76rem; }
+.vip-prev-themes .ct-pill.on { background: linear-gradient(135deg, #f6d365, #c98a12); color: #261700; border-color: #fde68a; }
+.vip-prev-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vip-btn-share { grid-column: 1 / -1; padding: 12px; border: none; border-radius: 14px; background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; font-family: 'Kanit'; font-weight: 800; font-size: 0.96rem; cursor: pointer; box-shadow: 0 6px 16px rgba(21,128,61,0.38); }
+.vip-btn-save { padding: 10px; border: none; border-radius: 12px; background: linear-gradient(135deg, #f6d365, #c98a12); color: #261700; font-family: 'Kanit'; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+.vip-btn-copy { padding: 10px; border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; background: rgba(255,255,255,0.08); color: #fff; font-family: 'Kanit'; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+.vip-prev-acts button:disabled { opacity: 0.55; cursor: progress; }
+
+.bg-modal-box { max-width: 500px !important; width: 95% !important; max-height: 90vh; overflow-y: auto; text-align: left; }
+.bg-upload-card { background: #f8f6ff; border: 1.5px solid #e2daf8; border-radius: 14px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.bg-upload-title { font-weight: 800; font-size: 0.92rem; color: #3b2478; }
+.bg-name-in { width: 100%; box-sizing: border-box; padding: 8px 11px; border: 1.5px solid #dcd3f2; border-radius: 10px; font-family: 'Kanit'; font-size: 0.86rem; background: #fff; outline: none; }
+.bg-name-in:focus { border-color: #6d28d9; }
+.bg-vis-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bg-vis-opt { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 6px; border-radius: 10px; border: 1.5px solid #d9d2ec; background: #fff; font-family: 'Kanit'; font-size: 0.82rem; font-weight: 700; color: #4a4458; cursor: pointer; user-select: none; }
+.bg-vis-opt input { display: none; }
+.bg-vis-opt.on { border-color: #6d28d9; background: #ede9fe; color: #4c1d95; box-shadow: 0 2px 8px rgba(109,40,217,0.16); }
+.bg-up-btn { display: block; background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; padding: 11px; border-radius: 12px; cursor: pointer; text-align: center; font-weight: 800; font-family: 'Kanit'; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(79,70,229,0.28); }
+.bg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.bg-tab-btn { padding: 8px 4px; border-radius: 11px; border: 1.5px solid #e5e0d5; background: #fff; color: #555; font-family: 'Kanit'; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.bg-tab-btn.on { background: linear-gradient(135deg, #2a2238, #453560); color: #fde68a; border-color: #d49a1a; }
+.bg-lib-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-height: 44vh; overflow-y: auto; padding: 2px; }
+@media (min-width: 440px) { .bg-lib-grid { grid-template-columns: repeat(3, 1fr); } }
+.bg-lib-card { position: relative; border-radius: 12px; overflow: hidden; border: 2px solid #e7e1d5; background: #fff; display: flex; flex-direction: column; box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+.bg-lib-card.active { border-color: #d97706; box-shadow: 0 0 0 2px rgba(217,119,6,0.3); }
+.bg-lib-imgwrap { position: relative; aspect-ratio: 3 / 4; background: #eee; cursor: pointer; overflow: hidden; }
+.bg-lib-imgwrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg-lib-badge { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; font-family: 'Kanit'; background: rgba(18,15,26,0.78); color: #fff; backdrop-filter: blur(4px); }
+.bg-lib-badge.pub { background: rgba(16,185,129,0.9); color: #fff; }
+.bg-lib-foot { padding: 6px; display: flex; flex-direction: column; gap: 4px; background: #fff; }
+.bg-lib-name { font-size: 0.76rem; font-weight: 700; color: #2a2238; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bg-lib-meta { font-size: 0.68rem; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bg-lib-acts { display: flex; gap: 4px; }
+.bg-lib-acts button { flex: 1; padding: 4px 4px; border-radius: 7px; border: 1px solid #e2ddd2; background: #faf8f4; font-family: 'Kanit'; font-size: 0.68rem; font-weight: 700; cursor: pointer; color: #333; }
+.bg-lib-acts button.del { color: #dc2626; border-color: #fecaca; background: #fef2f2; flex: 0 0 auto; padding: 4px 7px; }
+.bg-lib-empty { grid-column: 1 / -1; text-align: center; padding: 26px 12px; color: #888; font-size: 0.88rem; background: #faf8f4; border-radius: 12px; border: 1.5px dashed #e2dccf; }
 </style>
 </head>
 <body>
@@ -1260,30 +1307,49 @@
     </div>
 </div>
 
-<div id="bgSelectModal" class="modal-overlay">
-    <div class="modal-box" style="max-width:450px;">
-        <div style="font-size: 1.2rem; font-weight: 900; margin-bottom: 15px;">เลือกพื้นหลัง</div>
-        
-        <div class="editor-section" style="margin-bottom: 15px; text-align: left;">
-            <label for="customBgUpload" style="display: block; background: #4D96FF; color: white; padding: 12px; border-radius: 10px; cursor: pointer; text-align: center; font-weight: bold; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-                📤 อัพโหลดรูปจากเครื่อง
-            </label>
-            <input type="file" id="customBgUpload" accept="image/*" style="display: none;" onchange="uploadCustomBg(event)">
-            
-            <div class="control-row">
-                <span style="font-weight: bold;">จัดขนาดรูป:</span>
-                <select id="ed-bg-size" onchange="changeBgSize()" style="width: 160px;">
-                    <option value="100% 100%">เต็มพอดี (100% 100%)</option>
-                    <option value="cover">คลุมทั้งหมด (Cover)</option>
-                    <option value="contain">พอดีขอบ (Contain)</option>
-                    <option value="auto">ขนาดจริง (Auto)</option>
-                </select>
-            </div>
+<div id="bgSelectModal" class="modal-overlay" onclick="if(event.target===this)closeModal('bgSelectModal')">
+    <div class="modal-box bg-modal-box">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <div style="font-size: 1.15rem; font-weight: 900;">🖼️ คลังพื้นหลังแผง (Supabase)</div>
+            <button onclick="closeModal('bgSelectModal')" style="background:#f1f2f6; border:none; width:32px; height:32px; border-radius:50%; color:#555; cursor:pointer; font-weight:bold;">✖</button>
         </div>
 
-        <div style="font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; text-align:left; color:#555;">รูปภาพเริ่มต้น:</div>
-        <div class="bg-grid" id="bgGridContainer"></div>
-        <button onclick="closeModal('bgSelectModal')" style="background:none; border:none; color:#bbb; cursor:pointer; margin-top:20px;">ปิด</button>
+        <div class="bg-upload-card">
+            <div class="bg-upload-title">☁️ เพิ่มภาพพื้นหลังใหม่ขึ้นคลาวด์</div>
+            <input type="text" id="bgUploadTitle" class="bg-name-in" maxlength="50" placeholder="ตั้งชื่อพื้นหลัง (ไม่บังคับ เช่น ทองมงคล, แดงเฮง)">
+            <div class="bg-vis-row" id="bgVisRow">
+                <label class="bg-vis-opt on" onclick="pickBgVis(false, this)">
+                    <input type="radio" name="bgUploadVis" value="private" checked>
+                    <span>🔒 ส่วนตัว (เฉพาะฉัน)</span>
+                </label>
+                <label class="bg-vis-opt" onclick="pickBgVis(true, this)">
+                    <input type="radio" name="bgUploadVis" value="public">
+                    <span>🌐 แชร์ทุกคนใช้ได้</span>
+                </label>
+            </div>
+            <label for="customBgUpload" id="bgUploadBtnLabel" class="bg-up-btn">
+                📤 เลือกรูปจากเครื่อง &amp; อัปโหลดใช้งานเลย
+            </label>
+            <input type="file" id="customBgUpload" accept="image/*" style="display: none;" onchange="uploadCustomBg(event)">
+        </div>
+
+        <div class="control-row" style="margin-bottom:12px; padding:8px 10px; background:#faf8f4; border-radius:10px; border:1px solid #ece6da;">
+            <span style="font-weight: bold; font-size:0.88rem;">จัดขนาดรูป:</span>
+            <select id="ed-bg-size" onchange="changeBgSize()" style="width: 170px;">
+                <option value="100% 100%">เต็มพอดี (100% 100%)</option>
+                <option value="cover">คลุมทั้งหมด (Cover)</option>
+                <option value="contain">พอดีขอบ (Contain)</option>
+                <option value="auto">ขนาดจริง (Auto)</option>
+            </select>
+        </div>
+
+        <div class="bg-tabs" id="bgLibTabs">
+            <button type="button" class="bg-tab-btn on" data-bgtab="shared" onclick="switchBgTab('shared')">🌐 แชร์ทุกคน</button>
+            <button type="button" class="bg-tab-btn" data-bgtab="mine" onclick="switchBgTab('mine')">🔒 ของฉัน</button>
+            <button type="button" class="bg-tab-btn" data-bgtab="builtin" onclick="switchBgTab('builtin')">🖼️ เริ่มต้น</button>
+        </div>
+        <div class="bg-lib-grid" id="bgGridContainer"></div>
+        <button onclick="closeModal('bgSelectModal')" style="background:#f1f2f6; border:none; border-radius:50px; padding:10px; width:100%; color:#555; font-family:'Kanit'; font-weight:700; cursor:pointer; margin-top:14px;">ปิด</button>
     </div>
 </div>
 
@@ -1457,6 +1523,7 @@ function toggleDisplayMode() {
     const DARKCHAT_URL = "https://bossrachun9696-stack.github.io/darkchat/";
     const DEMO = /[?&]demo\b/.test(location.search);
     const BUCKET = "mh-images";
+    const BG_BUCKET = "mh-backgrounds";
     const loginScreen = document.getElementById("login-screen");
     const mainContent = document.getElementById("main-content");
     const loginMsg = document.getElementById("login-msg");
@@ -1591,12 +1658,22 @@ function toggleDisplayMode() {
 
     // ---------- โหลดข้อมูลจากคลาวด์ ----------
     const SYNC = { snap: {}, timer: null, busy: false, again: false, removed: [], state: "ok" };
-    const URLS = new Map(); // path -> signed url
+    const URLS = new Map(); // path -> signed url (mh-images)
+    const BG_URLS = new Map(); // file_path -> signed url (mh-backgrounds)
     async function signPaths(paths) {
         const need = [...new Set(paths.filter(p => p && !URLS.has(p)))];
         for (let i = 0; i < need.length; i += 100) {
             const r = await sb.storage.from(BUCKET).createSignedUrls(need.slice(i, i + 100), 60 * 60 * 24);
             (r.data || []).forEach(x => { if (x.signedUrl) URLS.set(x.path, x.signedUrl); });
+        }
+    }
+    async function signBgPaths(paths) {
+        const need = [...new Set(paths.filter(p => p && !BG_URLS.has(p)))];
+        for (let i = 0; i < need.length; i += 100) {
+            try {
+                const r = await sb.storage.from(BG_BUCKET).createSignedUrls(need.slice(i, i + 100), 60 * 60 * 24);
+                (r.data || []).forEach(x => { if (x.signedUrl) BG_URLS.set(x.path, x.signedUrl); });
+            } catch (e) {}
         }
     }
     const fmtDT = (iso) => { const n = new Date(iso); return `${String(n.getDate()).padStart(2, "0")}/${String(n.getMonth() + 1).padStart(2, "0")}/${String(n.getFullYear() + 543).slice(-2)} ${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`; };
@@ -1618,12 +1695,19 @@ function toggleDisplayMode() {
         const parts = [];
         for (let i = 0; i < rids.length; i += 9) parts.push(sb.from("mh_bookings").select("*").in("round_id", rids.slice(i, i + 9)));
         (await Promise.all(parts)).forEach(r => { books = books.concat(must(r)); });   // ดึงทุกชุดพร้อมกัน
-        await signPaths([...books.map(x => x.image_path), ...bs.map(b => b.seller?.image_path), ...bs.map(b => b.design?.bgPath)]);
+        await Promise.all([
+            signPaths([...books.map(x => x.image_path), ...bs.map(b => b.seller?.image_path), ...bs.map(b => b.design?.bgPath)]),
+            signBgPaths(bs.map(b => b.design?.bgLibPath))
+        ]);
         SYNC.snap = {};
         boards = bs.map((row, i) => {
             const rd = rounds.find(r => r.board_id === row.id);
             const design = { ...JSON.parse(JSON.stringify(defaultDesign)), ...(row.design || {}) };
-            if (design.bgPath && URLS.has(design.bgPath)) design.bgImage = URLS.get(design.bgPath);
+            if (design.bgLibPath) {
+                design.bgImage = BG_URLS.get(design.bgLibPath) || "bg.jpg";
+            } else if (design.bgPath && URLS.has(design.bgPath)) {
+                design.bgImage = URLS.get(design.bgPath);
+            }
             if (!design.customBoxes) design.customBoxes = [];
             const st = { ...defaultSettings, ...(row.settings || {}) };
             const b = { id: row.id, dbId: row.id, roundId: rd.id, drawDate: rd.draw_date || "", name: row.name, data: {}, result: { top: rd.result_top || "", bottom: rd.result_bottom || "" },
@@ -1645,7 +1729,8 @@ function toggleDisplayMode() {
     }
     function designForDb(d) {
         const x = JSON.parse(JSON.stringify(d));
-        if (x.bgPath && (!x.bgImage || /^(data:|blob:)|\/storage\/v1\/object\/sign\//.test(x.bgImage) || x.bgImage === URLS.get(x.bgPath))) delete x.bgImage;
+        if (x.bgLibPath) { delete x.bgImage; delete x.bgPath; }
+        else if (x.bgPath && (!x.bgImage || /^(data:|blob:)|\/storage\/v1\/object\/sign\//.test(x.bgImage) || x.bgImage === URLS.get(x.bgPath))) delete x.bgImage;
         else if (x.bgImage && !/^data:/.test(x.bgImage)) delete x.bgPath;
         return x;
     }
@@ -1692,8 +1777,10 @@ function toggleDisplayMode() {
                     SYNC.snap[row.id] = { meta: null, books: {}, drawDate: b.drawDate || "", seller: null, bg: null };
                 }
                 const S = SYNC.snap[b.dbId];
-                // รูปพื้นหลังที่อัปโหลดเอง
-                if (b.design.bgImage && /^data:/.test(b.design.bgImage)) {
+                // รูปพื้นหลังที่อัปโหลดเอง (แยกจากคลัง mh-backgrounds เพื่อไม่ลบไฟล์คลังทิ้งเมื่อสลับพื้นหลัง)
+                if (b.design.bgLibPath) {
+                    delete b.design.bgPath;
+                } else if (b.design.bgImage && /^data:/.test(b.design.bgImage)) {
                     b.design.bgPath = await uploadImg(b.design.bgImage, "bg");
                 } else if (b.design.bgImage && !/\/storage\/v1\/object\/sign\//.test(b.design.bgImage) && b.design.bgImage !== URLS.get(b.design.bgPath)) {
                     delete b.design.bgPath;
@@ -2814,76 +2901,241 @@ function confirmBooking() {
         });
     }
 
-    function uploadCustomBg(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    
-    const btnLabel = document.querySelector('label[for="customBgUpload"]');
-    const oldText = btnLabel.innerHTML;
-    btnLabel.innerHTML = "⏳ กำลังประมวลผล...";
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            
-            // 🟢 [ส่วนที่แก้ไข] ลดขนาดภาพพื้นหลังลง เพื่อประหยัดพื้นที่ความจำ
-            const MAX_WIDTH = 800;  // เดิม 1200
-            const MAX_HEIGHT = 1000; // เดิม 1600
-            let width = img.width;
-            let height = img.height;
-
-            if (width > height) {
-                if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-            } else {
-                if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
-            }
-
-            canvas.width = width;
-            canvas.height = height;
-            ctx.drawImage(img, 0, 0, width, height);
-            
-            try {
-                // 🟢 [ส่วนที่แก้ไข] ลดคุณภาพลงเหลือ 0.5 (50%) ภาพพื้นหลังไม่จำเป็นต้องชัดเป๊ะก็สวยได้ครับ
-                const dataUrl = canvas.toDataURL('image/jpeg', 0.5); 
-                
+    const BG_LIB = { list: [], tab: "shared", isPublicUpload: false, loading: false };
+    function pickBgVis(isPub, labelEl) {
+        BG_LIB.isPublicUpload = !!isPub;
+        document.querySelectorAll("#bgVisRow .bg-vis-opt").forEach(el => el.classList.remove("on"));
+        if (labelEl) labelEl.classList.add("on");
+    }
+    function compressBgImage(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error("อ่านไฟล์ภาพไม่สำเร็จ"));
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onerror = () => reject(new Error("ไฟล์นี้ไม่ใช่รูปภาพที่รองรับ"));
+                img.onload = () => {
+                    const MAX_W = 1400, MAX_H = 1800;
+                    let w = img.width, h = img.height;
+                    const ratio = Math.min(1, MAX_W / w, MAX_H / h);
+                    w = Math.max(1, Math.round(w * ratio));
+                    h = Math.max(1, Math.round(h * ratio));
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w; canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    canvas.toBlob((blob) => {
+                        if (!blob) return reject(new Error("บีบอัดรูปไม่สำเร็จ"));
+                        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                        resolve({ blob, dataUrl });
+                    }, "image/jpeg", 0.82);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+    async function uploadCustomBg(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        event.target.value = "";
+        const btnLabel = document.getElementById("bgUploadBtnLabel");
+        const oldText = btnLabel ? btnLabel.innerHTML : "";
+        if (btnLabel) btnLabel.innerHTML = "⏳ กำลังบีบอัดและอัปโหลดขึ้น Supabase...";
+        try {
+            const { blob, dataUrl } = await compressBgImage(file);
+            if (blob.size > 4.8 * 1024 * 1024) throw new Error("ขนาดไฟล์หลังบีบอัดยังใหญ่เกิน 5MB");
+            const titleIn = document.getElementById("bgUploadTitle");
+            const rawTitle = (titleIn?.value || "").trim();
+            const fallbackName = String(file.name || "พื้นหลัง").replace(/\.[^.]+$/, "").slice(0, 40);
+            const title = (rawTitle || fallbackName || "พื้นหลังของฉัน").slice(0, 50);
+            const isPublic = !!BG_LIB.isPublicUpload;
+            if (!sb || !me || DEMO) {
                 boards[currentBoardIdx].design.bgImage = dataUrl;
-                saveAll(); 
-                renderBoardUI();
-                btnLabel.innerHTML = "✅ อัพโหลดสำเร็จ!";
-                setTimeout(() => btnLabel.innerHTML = oldText, 2000);
-            } catch(err) {
-                // 🟢 [ส่วนที่แก้ไข] แจ้งเตือนให้ชัดเจนขึ้นเมื่อความจำเต็มจริงๆ
-                alert("❌ ขนาดภาพใหญ่เกินไป หรือความจำระบบเต็ม!\nกรุณาล้างรูปสลิปแผงเก่าๆ ทิ้งก่อนครับ");
-                btnLabel.innerHTML = oldText;
+                delete boards[currentBoardIdx].design.bgLibPath;
+                saveAll(); renderBoardUI();
+                mhToast("✅ เปลี่ยนพื้นหลังแล้ว (โหมดออฟไลน์)");
+                return;
             }
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-}
+            const filePath = `${me.id}/bg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+            must(await sb.storage.from(BG_BUCKET).upload(filePath, blob, { contentType: "image/jpeg", upsert: false }));
+            const ownerName = (me.user_metadata?.username || me.email?.split("@")[0] || "สมาชิก").slice(0, 32);
+            const inserted = must(await sb.from("mh_backgrounds").insert({
+                owner_id: me.id, owner_name: ownerName, title, file_path: filePath, is_public: isPublic
+            }).select().single());
+            BG_URLS.set(filePath, dataUrl);
+            try {
+                const signed = await sb.storage.from(BG_BUCKET).createSignedUrl(filePath, 60 * 60 * 24);
+                if (signed.data?.signedUrl) BG_URLS.set(filePath, signed.data.signedUrl);
+            } catch (e) {}
+            boards[currentBoardIdx].design.bgLibPath = filePath;
+            boards[currentBoardIdx].design.bgImage = BG_URLS.get(filePath) || dataUrl;
+            delete boards[currentBoardIdx].design.bgPath;
+            saveAll(); renderBoardUI();
+            if (titleIn) titleIn.value = "";
+            BG_LIB.list = [inserted, ...BG_LIB.list];
+            BG_LIB.tab = isPublic ? "shared" : "mine";
+            syncBgTabUI();
+            renderBgLibraryGrid();
+            mhToast(isPublic ? "🌐 อัปโหลดและแชร์ให้ทุกคนเรียบร้อย!" : "🔒 อัปโหลดเก็บส่วนตัวและใช้งานแล้ว!");
+            if (btnLabel) {
+                btnLabel.innerHTML = "✅ อัปโหลดขึ้นคลังสำเร็จ!";
+                setTimeout(() => { btnLabel.innerHTML = oldText; }, 1800);
+            }
+        } catch (err) {
+            alert("❌ อัปโหลดไม่สำเร็จ: " + thaiErr(err));
+            if (btnLabel) btnLabel.innerHTML = oldText;
+        }
+    }
 
-function changeBgSize() {
-    const size = document.getElementById("ed-bg-size").value;
-    boards[currentBoardIdx].design.bgSize = size;
-    saveAll();
-    renderBoardUI();
-}
+    function changeBgSize() {
+        const size = document.getElementById("ed-bg-size").value;
+        boards[currentBoardIdx].design.bgSize = size;
+        saveAll();
+        renderBoardUI();
+    }
 
+    function syncBgTabUI() {
+        document.querySelectorAll("#bgLibTabs .bg-tab-btn").forEach(b => b.classList.toggle("on", b.dataset.bgtab === BG_LIB.tab));
+    }
+    function switchBgTab(tab) {
+        BG_LIB.tab = tab;
+        syncBgTabUI();
+        renderBgLibraryGrid();
+    }
+    async function loadBgLibrary() {
+        if (!sb || !me || DEMO) { BG_LIB.list = []; renderBgLibraryGrid(); return; }
+        BG_LIB.loading = true;
+        renderBgLibraryGrid();
+        try {
+            const rows = must(await sb.from("mh_backgrounds").select("*").order("created_at", { ascending: false }).limit(120));
+            BG_LIB.list = rows || [];
+            await signBgPaths(BG_LIB.list.map(x => x.file_path));
+        } catch (e) {
+            BG_LIB.list = [];
+            mhToast("โหลดคลังพื้นหลังไม่สำเร็จ: " + thaiErr(e), true);
+        } finally {
+            BG_LIB.loading = false;
+            renderBgLibraryGrid();
+        }
+    }
+    function applyBgFromLibrary(row) {
+        const url = BG_URLS.get(row.file_path);
+        if (!url) return mhToast("กำลังโหลดรูป รอสักครู่...", true);
+        const d = boards[currentBoardIdx].design;
+        d.bgLibPath = row.file_path;
+        d.bgImage = url;
+        delete d.bgPath;
+        saveAll(); renderBoardUI(); closeModal("bgSelectModal");
+        mhToast(`🖼️ เปลี่ยนพื้นหลังเป็น "${row.title || "พื้นหลัง"}" แล้ว`);
+    }
+    async function toggleBgPublic(id) {
+        const row = BG_LIB.list.find(x => x.id === id);
+        if (!row || row.owner_id !== me?.id) return;
+        const nextPub = !row.is_public;
+        try {
+            const upd = must(await sb.from("mh_backgrounds").update({ is_public: nextPub }).eq("id", id).select().single());
+            row.is_public = upd.is_public;
+            renderBgLibraryGrid();
+            mhToast(nextPub ? "🌐 เปิดแชร์ให้ทุกคนใช้ได้แล้ว" : "🔒 เปลี่ยนเป็นเห็นเฉพาะคุณแล้ว");
+        } catch (e) { alert("เปลี่ยนสิทธิ์ไม่สำเร็จ: " + thaiErr(e)); }
+    }
+    async function deleteBgFromLibrary(id) {
+        const row = BG_LIB.list.find(x => x.id === id);
+        if (!row) return;
+        if (!confirm(`ลบพื้นหลัง "${row.title || "รูปนี้"}" ออกจากคลัง Supabase ถาวร?`)) return;
+        try {
+            must(await sb.from("mh_backgrounds").delete().eq("id", id));
+            try { await sb.storage.from(BG_BUCKET).remove([row.file_path]); } catch (e) {}
+            BG_URLS.delete(row.file_path);
+            BG_LIB.list = BG_LIB.list.filter(x => x.id !== id);
+            if (boards[currentBoardIdx]?.design?.bgLibPath === row.file_path) {
+                delete boards[currentBoardIdx].design.bgLibPath;
+                boards[currentBoardIdx].design.bgImage = "bg.jpg";
+                saveAll(); renderBoardUI();
+            }
+            renderBgLibraryGrid();
+            mhToast("🗑️ ลบพื้นหลังออกจากคลังแล้ว");
+        } catch (e) { alert("ลบไม่สำเร็จ: " + thaiErr(e)); }
+    }
+    function renderBgLibraryGrid() {
+        const c = document.getElementById("bgGridContainer");
+        if (!c) return;
+        c.innerHTML = "";
+        const curDesign = boards[currentBoardIdx]?.design || {};
+        if (BG_LIB.tab === "builtin") {
+            const builtins = [{ label: "พื้นหลังหลัก", src: "bg.jpg" }];
+            for (let i = 1; i <= 10; i++) builtins.push({ label: `แบบที่ ${i}`, src: `Background/bg${i}.jpg` });
+            builtins.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "bg-lib-card" + (!curDesign.bgLibPath && curDesign.bgImage === item.src ? " active" : "");
+                const wrap = document.createElement("div"); wrap.className = "bg-lib-imgwrap";
+                const img = document.createElement("img"); img.src = item.src; img.loading = "lazy"; img.alt = item.label;
+                img.onerror = () => { card.remove(); };
+                wrap.onclick = () => {
+                    boards[currentBoardIdx].design.bgImage = item.src;
+                    delete boards[currentBoardIdx].design.bgPath;
+                    delete boards[currentBoardIdx].design.bgLibPath;
+                    saveAll(); renderBoardUI(); closeModal("bgSelectModal");
+                };
+                wrap.appendChild(img);
+                const foot = document.createElement("div"); foot.className = "bg-lib-foot";
+                foot.innerHTML = `<div class="bg-lib-name">${escH(item.label)}</div>`;
+                card.appendChild(wrap); card.appendChild(foot);
+                c.appendChild(card);
+            });
+            return;
+        }
+        if (BG_LIB.loading) {
+            c.innerHTML = `<div class="bg-lib-empty">⏳ กำลังโหลดคลังพื้นหลังจาก Supabase...</div>`;
+            return;
+        }
+        const rows = BG_LIB.tab === "shared"
+            ? BG_LIB.list.filter(x => x.is_public)
+            : BG_LIB.list.filter(x => x.owner_id === me?.id);
+        if (!rows.length) {
+            c.innerHTML = `<div class="bg-lib-empty">${BG_LIB.tab === "shared"
+                ? "🌐 ยังไม่มีพื้นหลังที่แชร์สาธารณะ<br><small>อัปโหลดรูปด้านบนแล้วเลือก \"แชร์ทุกคนใช้ได้\" เป็นคนแรกได้เลย</small>"
+                : "🔒 คุณยังไม่ได้อัปโหลดพื้นหลังส่วนตัว<br><small>เลือกรูปด้านบนเพื่อเก็บไว้บน Supabase ใช้ได้ทุกเครื่อง</small>"}</div>`;
+            return;
+        }
+        rows.forEach(row => {
+            const isMine = row.owner_id === me?.id;
+            const url = BG_URLS.get(row.file_path) || "";
+            const card = document.createElement("div");
+            card.className = "bg-lib-card" + (curDesign.bgLibPath === row.file_path ? " active" : "");
+            const wrap = document.createElement("div"); wrap.className = "bg-lib-imgwrap";
+            wrap.onclick = () => applyBgFromLibrary(row);
+            const img = document.createElement("img"); img.src = url; img.loading = "lazy"; img.alt = row.title || "พื้นหลัง";
+            const badge = document.createElement("span");
+            badge.className = "bg-lib-badge" + (row.is_public ? " pub" : "");
+            badge.textContent = row.is_public ? "🌐 แชร์ทุกคน" : "🔒 ส่วนตัว";
+            wrap.appendChild(img); wrap.appendChild(badge);
+            const foot = document.createElement("div"); foot.className = "bg-lib-foot";
+            foot.innerHTML = `<div class="bg-lib-name">${escH(row.title || "พื้นหลัง")}</div>
+                <div class="bg-lib-meta">${isMine ? "โดย คุณ" : "โดย " + escH(row.owner_name || "สมาชิก")}</div>`;
+            if (isMine) {
+                const acts = document.createElement("div"); acts.className = "bg-lib-acts";
+                const tBtn = document.createElement("button"); tBtn.type = "button";
+                tBtn.textContent = row.is_public ? "🔒 ซ่อน" : "🌐 แชร์";
+                tBtn.title = row.is_public ? "เปลี่ยนเป็นใช้ส่วนตัว" : "แชร์ให้ทุกคนใช้ได้";
+                tBtn.onclick = (e) => { e.stopPropagation(); toggleBgPublic(row.id); };
+                const dBtn = document.createElement("button"); dBtn.type = "button"; dBtn.className = "del";
+                dBtn.textContent = "🗑️"; dBtn.title = "ลบออกจากคลัง";
+                dBtn.onclick = (e) => { e.stopPropagation(); deleteBgFromLibrary(row.id); };
+                acts.appendChild(tBtn); acts.appendChild(dBtn);
+                foot.appendChild(acts);
+            }
+            card.appendChild(wrap); card.appendChild(foot);
+            c.appendChild(card);
+        });
+    }
     function openBgSelector() {
         document.getElementById("ed-bg-size").value = boards[currentBoardIdx].design.bgSize || "100% 100%";
-        const c = document.getElementById("bgGridContainer"); c.innerHTML = "";
-        for (let i = 1; i <= 10; i++) {
-            const img = document.createElement("img"); img.src = `Background/bg${i}.jpg`; img.className = "bg-thumb";
-            img.loading = "lazy";
-            img.onerror = function() { this.style.display = "none"; };
-            img.onclick = function() { boards[currentBoardIdx].design.bgImage = `Background/bg${i}.jpg`; delete boards[currentBoardIdx].design.bgPath; saveAll(); renderBoardUI(); closeModal("bgSelectModal"); };
-            c.appendChild(img);
-        }
+        syncBgTabUI();
         document.getElementById("bgSelectModal").style.display = "flex";
-}
+        loadBgLibrary();
+    }
     
     let currentEditType = null;
     function openBoxDesignModal(type) {
@@ -3506,7 +3758,7 @@ async function exportBackupData() {
     for (const b of boards) {
         const data = {};
         for (const [n, it] of Object.entries(b.data)) data[n] = { name: it.name, price: it.price, url: it.url || "", datetime: it.datetime, isPaid: !!it.isPaid, image: await toData(it.image) };
-        const design = JSON.parse(JSON.stringify(b.design)); delete design.bgPath;
+        const design = JSON.parse(JSON.stringify(b.design)); delete design.bgPath; delete design.bgLibPath;
         if (design.bgImage && /\/storage\/v1\/object\/sign\/|^blob:/.test(design.bgImage)) design.bgImage = await toData(design.bgImage);
         out.push({ name: b.name, data, settings: b.settings, design, displayMode: b.displayMode || 0, lastPrice: b.lastPrice, drawDate: b.drawDate || "",
                    sellerInfo: { text: b.sellerInfo?.text || "", color: b.sellerInfo?.color || "#333333", image: await toData(b.sellerInfo?.image) } });
@@ -3573,7 +3825,7 @@ window.onclick = function(event) {
 async function copyBoardData() {
     let currentBoard = boards[currentBoardIdx];
     const designCopy = currentBoard.design ? JSON.parse(JSON.stringify(currentBoard.design)) : {};
-    delete designCopy.bgPath;
+    delete designCopy.bgPath; delete designCopy.bgLibPath;
     const sellerCopy = currentBoard.sellerInfo ? JSON.parse(JSON.stringify(currentBoard.sellerInfo)) : {};
     delete sellerCopy.imagePath;
     
@@ -3602,7 +3854,7 @@ async function pasteBoardData() {
         let currentBoard = boards[currentBoardIdx];
 
         if (parsedData.design) {
-            delete parsedData.design.bgPath;
+            delete parsedData.design.bgPath; delete parsedData.design.bgLibPath;
             currentBoard.design = { ...JSON.parse(JSON.stringify(defaultDesign)), ...parsedData.design };
             if (!Array.isArray(currentBoard.design.customBoxes)) currentBoard.design.customBoxes = [];
         }
@@ -3730,9 +3982,32 @@ function toggleEditMode() {
             </div>
             <input type="text" id="cardFooterQuick" class="card-footer-in" maxlength="90" placeholder="✨ ข้อความท้ายการ์ด (เช่น ขอบคุณที่อุดหนุน · ไลน์ @ร้าน)" onchange="saveQuickCardFooter(this.value)">
             <div class="card-act-row">
-                <button id="btnCardImg" onclick="saveCustomerCardImage()">📸 บันทึกการ์ด VIP</button>
+                <button id="btnCardImg" onclick="saveCustomerCardImage()">📸 ดูพรีวิว &amp; ส่งการ์ด VIP</button>
                 <button type="button" id="btnCardCopy" onclick="copyCustomerSummaryText()">📋 คัดลอกข้อความ</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<div id="vipPreviewModal" class="modal-overlay" onclick="if(event.target===this)closeVipPreview()">
+    <div class="vip-prev-box">
+        <div class="vip-prev-head">
+            <h3 id="vipPrevTitle">👑 พรีวิวการ์ด VIP แนวตั้ง</h3>
+            <button type="button" class="vip-prev-close" onclick="closeVipPreview()">✖</button>
+        </div>
+        <div class="vip-prev-stage" id="vipPrevStage">
+            <div class="vip-prev-loading">⏳ กำลังสร้างการ์ด VIP แนวตั้งความละเอียดสูง...</div>
+        </div>
+        <div class="vip-prev-themes" id="vipPrevThemes">
+            <button type="button" class="ct-pill" data-ct="gold" onclick="pickVipPreviewTheme('gold')">👑 ทอง</button>
+            <button type="button" class="ct-pill" data-ct="rose" onclick="pickVipPreviewTheme('rose')">🌸 โรส</button>
+            <button type="button" class="ct-pill" data-ct="crimson" onclick="pickVipPreviewTheme('crimson')">🧧 แดงทอง</button>
+            <button type="button" class="ct-pill" data-ct="emerald" onclick="pickVipPreviewTheme('emerald')">💎 มรกต</button>
+        </div>
+        <div class="vip-prev-acts">
+            <button type="button" class="vip-btn-share" id="btnVipShare" onclick="shareVipPreviewCard()" disabled>📤 แชร์ / ส่งให้ลูกค้าทันที</button>
+            <button type="button" class="vip-btn-save" id="btnVipDownload" onclick="downloadVipPreviewCard()" disabled>💾 บันทึกรูปลงเครื่อง</button>
+            <button type="button" class="vip-btn-copy" onclick="copyCustomerSummaryText()">📋 คัดลอกข้อความ</button>
         </div>
     </div>
 </div>
@@ -4065,9 +4340,36 @@ function mhWrap(ctx, text, maxW) {
     }
     return lines;
 }
+function mhDrawText(ctx, text, x, y, align, maxW) {
+    const str = String(text ?? "");
+    if (!str) return 0;
+    const prevAlign = ctx.textAlign;
+    // บังคับ textAlign = "left" เสมอ แล้วคำนวณพิกัดจาก measureText เพื่อเลี่ยงบั๊ก Safari/iOS WebKit กับภาษาไทยและอิโมจิ
+    ctx.textAlign = "left";
+    const rawW = ctx.measureText(str).width;
+    const drawW = (maxW && maxW > 0) ? Math.min(rawW, maxW) : rawW;
+    let dx = x;
+    if (align === "center") dx = x - drawW / 2;
+    else if (align === "right") dx = x - drawW;
+    if (maxW && maxW > 0) ctx.fillText(str, dx, y, maxW);
+    else ctx.fillText(str, dx, y);
+    ctx.textAlign = prevAlign;
+    return drawW;
+}
+function mhDrawPill(ctx, text, cx, cy, padX, h, bg, fg, maxPillW, stroke) {
+    const str = String(text ?? "");
+    const rawW = ctx.measureText(str).width;
+    const pillW = Math.min(maxPillW || 960, Math.max(h * 1.4, rawW + padX * 2));
+    mhRoundRect(ctx, cx - pillW / 2, cy - h / 2, pillW, h, h / 2);
+    ctx.fillStyle = bg; ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = fg; ctx.textBaseline = "middle";
+    mhDrawText(ctx, str, cx, cy + 1, "center", pillW - padX * 1.2);
+    return pillW;
+}
 async function mhCardCanvas(cust, b) {
     const T = MH_CARD_THEMES[currentCardThemeKey()];
-    const W = 1080, M = 44, P = 82;
+    const W = 1080, M = 38, P = 78;
     const ctx0 = document.createElement("canvas").getContext("2d");
     const font = (s, w) => `${w || 600} ${s}px 'Kanit', 'Prompt', sans-serif`;
     const nums = cust.numbers.slice().sort();
@@ -4078,106 +4380,179 @@ async function mhCardCanvas(cust, b) {
     const unpaid = Math.max(0, total - paid);
     const r = b.result || {};
     const wins = mhWinners(b, r.top, r.bottom).filter(w => w.name === cust.name);
-    const [qr, custImg] = await Promise.all([mhLoadImg(b.sellerInfo?.image), mhLoadImg(cust.image)]);
+    const [qr, custImg, boardBgImg] = await Promise.all([
+        mhLoadImg(b.sellerInfo?.image),
+        mhLoadImg(cust.image),
+        mhLoadImg(b.design?.bgImage)
+    ]);
 
-    // คำนวณความสูงอัตโนมัติแบบละเอียด
+    // คำนวณความสูงสี่เหลี่ยมผืนผ้าแนวตั้ง (Portrait 9:16 ขั้นต่ำ 1920px และขยายอัตโนมัติถ้าเบอร์เยอะ)
     const isWideChip = nums.some(n => String(n).includes("-"));
-    const chipW = isWideChip ? 196 : 126, chipH = 74, gap = 16;
+    const chipW = isWideChip ? 204 : 138, chipH = 82, gap = 16;
     const innerW = W - P * 2;
     const perRow = Math.max(1, Math.floor((innerW + gap) / (chipW + gap)));
-    const rows = Math.ceil(nums.length / perRow);
-    const headerH = custImg ? 384 : 276;
-    const numsBlockH = 76 + rows * (chipH + gap) + 46;
-    const perfH = 56;
-    const sumBlockH = 186;
-    const winBlockH = wins.length ? (108 + wins.length * 52 + 24) : 0;
+    const rows = Math.max(1, Math.ceil(nums.length / perRow));
+    const headerH = 492;
+    const heroAmtH = 264;
+    const numsBlockH = 128 + rows * (chipH + gap) + 34;
+    const perfH = 54;
+    const winBlockH = wins.length ? (108 + wins.length * 54 + 28) : 0;
     ctx0.font = font(30, 600);
-    const sellerLines = mhWrap(ctx0, b.sellerInfo?.text || "", qr ? innerW - 310 : innerW - 20);
-    const qrBox = qr ? 270 : 0;
-    const sellerBlockH = (b.sellerInfo?.text || qr) ? Math.max(qrBox + 34, sellerLines.length * 44 + 84) + 52 : 0;
-    const footerH = 112;
-    const H = M + headerH + numsBlockH + perfH + sumBlockH + winBlockH + sellerBlockH + footerH + M;
+    const sellerTextW = qr ? (innerW - 350) : (innerW - 60);
+    const sellerLines = mhWrap(ctx0, b.sellerInfo?.text || "", sellerTextW);
+    const qrBox = qr ? 286 : 0;
+    const sellerBlockH = (b.sellerInfo?.text || qr) ? Math.max(qrBox + 76, sellerLines.length * 46 + 116) + 36 : 0;
+    const footerH = 136;
+    const contentH = M + headerH + 28 + heroAmtH + 28 + numsBlockH + perfH + winBlockH + sellerBlockH + footerH + M;
+    const H = Math.max(1920, contentH);
+    const extraSpace = Math.max(0, H - contentH);
 
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const ctx = c.getContext("2d");
 
-    // 1) พื้นหลังหรู + แสงฟุ้ง
+    // 1) พื้นหลังแนวตั้งหรู + แสงฟุ้ง
     const bgG = ctx.createLinearGradient(0, 0, W, H);
     bgG.addColorStop(0, T.bg1); bgG.addColorStop(1, T.bg2);
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, W, H);
-    const glow = ctx.createRadialGradient(W * 0.82, 160, 20, W * 0.82, 160, 520);
-    glow.addColorStop(0, "rgba(255,220,120,0.22)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+    const glow = ctx.createRadialGradient(W * 0.85, 180, 20, W * 0.85, 180, 560);
+    glow.addColorStop(0, "rgba(255,220,120,0.24)"); glow.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
 
-    // 2) ตัวการ์ดตั๋ว VIP + เงา 3D + ขอบคู่เมทัลลิก
+    // 2) ตัวการ์ดตั๋ว VIP ทรงสี่เหลี่ยมผืนผ้าแนวตั้ง + เงา 3D + ขอบคู่เมทัลลิก
     const cx = M, cy = M, cw = W - M * 2, ch = H - M * 2;
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.34)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 18;
-    mhRoundRect(ctx, cx, cy, cw, ch, 40); ctx.fillStyle = T.cardBg; ctx.fill();
+    ctx.shadowColor = "rgba(0,0,0,0.36)"; ctx.shadowBlur = 48; ctx.shadowOffsetY = 20;
+    mhRoundRect(ctx, cx, cy, cw, ch, 44); ctx.fillStyle = T.cardBg; ctx.fill();
     ctx.restore();
-    mhRoundRect(ctx, cx, cy, cw, ch, 40); ctx.strokeStyle = T.border; ctx.lineWidth = 4; ctx.stroke();
+    mhRoundRect(ctx, cx, cy, cw, ch, 44); ctx.strokeStyle = T.border; ctx.lineWidth = 4; ctx.stroke();
+    mhRoundRect(ctx, cx + 10, cy + 10, cw - 20, ch - 20, 36); ctx.strokeStyle = T.border2; ctx.lineWidth = 1.5; ctx.stroke();
 
-    // 3) ส่วนหัวการ์ด VIP
+    // 3) ส่วนหัวการ์ด VIP พร้อมภาพพื้นหลังแผง + ไล่เฉดธีมหรู
     ctx.save();
-    mhRoundRect(ctx, cx, cy, cw, headerH, [40, 40, 0, 0]);
+    mhRoundRect(ctx, cx, cy, cw, headerH, [44, 44, 0, 0]);
+    ctx.clip();
     const hg = ctx.createLinearGradient(cx, cy, cx + cw, cy + headerH);
     hg.addColorStop(0, T.head1); hg.addColorStop(1, T.head2);
-    ctx.fillStyle = hg; ctx.fill();
-    ctx.clip();
-    // วงแสงตกแต่งบนหัวการ์ด
-    ctx.fillStyle = "rgba(255,255,255,0.12)";
-    ctx.beginPath(); ctx.arc(cx + cw - 40, cy + 30, 170, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx + 50, cy + headerH - 10, 120, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hg; ctx.fillRect(cx, cy, cw, headerH);
+    if (boardBgImg) {
+        ctx.save();
+        ctx.globalAlpha = 0.24;
+        mhDrawCover(ctx, boardBgImg, cx, cy, cw, headerH);
+        ctx.restore();
+        const overG = ctx.createLinearGradient(cx, cy, cx, cy + headerH);
+        overG.addColorStop(0, T.dark ? "rgba(18,12,28,0.32)" : "rgba(0,0,0,0.12)");
+        overG.addColorStop(1, T.dark ? "rgba(18,12,28,0.62)" : "rgba(0,0,0,0.28)");
+        ctx.fillStyle = overG; ctx.fillRect(cx, cy, cw, headerH);
+    }
+    ctx.fillStyle = "rgba(255,255,255,0.11)";
+    ctx.beginPath(); ctx.arc(cx + cw - 30, cy + 40, 190, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 40, cy + headerH - 10, 145, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
-    // ป้ายชื่อแผง + งวด
-    const boardMeta = `🎰 ${b.name}${b.drawDate ? "  ·  งวด " + fmtThaiDate(b.drawDate) : ""}`;
-    ctx.font = font(26, 600);
-    const pillW = Math.min(cw - 90, ctx.measureText(boardMeta).width + 54);
-    mhRoundRect(ctx, (W - pillW) / 2, cy + 28, pillW, 48, 24);
-    ctx.fillStyle = T.dark ? "rgba(0,0,0,0.16)" : "rgba(255,255,255,0.22)"; ctx.fill();
-    ctx.fillStyle = T.headTxt; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(boardMeta, W / 2, cy + 53, pillW - 24);
+    // ป้ายชื่อแผง + งวด (กึ่งกลางเป๊ะ)
+    const boardMeta = `👑 VIP  ·  🎰 ${b.name}${b.drawDate ? "  ·  งวด " + fmtThaiDate(b.drawDate) : ""}`;
+    ctx.font = font(26, 700);
+    mhDrawPill(
+        ctx, boardMeta, W / 2, cy + 56, 30, 52,
+        T.dark ? "rgba(0,0,0,0.28)" : "rgba(255,255,255,0.26)",
+        T.headTxt, cw - 72, "rgba(255,255,255,0.28)"
+    );
 
-    // รูปลูกค้า (ถ้ามี) ในกรอบขอบทอง 3D
-    let nameY = cy + 138;
+    // รูปลูกค้าขนาดใหญ่ 3D ขอบทอง (หรือเหรียญอักษรย่อ VIP ถ้ายังไม่ได้แนบรูป)
+    const avS = 186, avX = (W - avS) / 2, avY = cy + 104;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.34)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+    ctx.beginPath(); ctx.arc(W / 2, avY + avS / 2, avS / 2 + 8, 0, Math.PI * 2);
+    const ringG = ctx.createLinearGradient(avX, avY, avX + avS, avY + avS);
+    ringG.addColorStop(0, "#fff8dc"); ringG.addColorStop(0.5, "#f6d365"); ringG.addColorStop(1, "#c98a12");
+    ctx.fillStyle = ringG; ctx.fill();
+    ctx.restore();
     if (custImg) {
-        const avS = 148, avX = (W - avS) / 2, avY = cy + 92;
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
-        ctx.beginPath(); ctx.arc(W / 2, avY + avS / 2, avS / 2 + 6, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff"; ctx.fill();
-        ctx.restore();
         ctx.save();
         ctx.beginPath(); ctx.arc(W / 2, avY + avS / 2, avS / 2, 0, Math.PI * 2); ctx.clip();
         mhDrawCover(ctx, custImg, avX, avY, avS, avS);
         ctx.restore();
-        nameY = avY + avS + 44;
+    } else {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(W / 2, avY + avS / 2, avS / 2, 0, Math.PI * 2);
+        const avG = ctx.createLinearGradient(avX, avY, avX + avS, avY + avS);
+        avG.addColorStop(0, T.dark ? "#35284f" : "#fff7ed");
+        avG.addColorStop(1, T.dark ? "#1b1429" : "#fde68a");
+        ctx.fillStyle = avG; ctx.fill();
+        ctx.restore();
+        const initial = ([...(String(cust.name || "V").trim())][0] || "V").toUpperCase();
+        ctx.fillStyle = T.dark ? "#fde68a" : "#92400e";
+        ctx.font = font(84, 800); ctx.textBaseline = "middle";
+        mhDrawText(ctx, initial, W / 2, avY + avS / 2 + 4, "center", avS - 24);
     }
 
-    // ชื่อลูกค้า + ป้ายสถานะ
-    ctx.fillStyle = T.headTxt; ctx.font = font(52, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(cust.name, W / 2, nameY, cw - 100);
+    // ชื่อลูกค้า + ป้ายสถานะ (กึ่งกลางเป๊ะ 100%)
+    const nameY = avY + avS + 52;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = T.headTxt; ctx.font = font(58, 800); ctx.textBaseline = "middle";
+    mhDrawText(ctx, cust.name, W / 2, nameY, "center", cw - 96);
+    ctx.restore();
 
-    const statusLabel = wins.length ? "🏆 ถูกรางวัล!" : unpaid === 0 ? "✅ ชำระครบแล้ว" : `⏳ รอชำระ ฿${mhFmt(unpaid)}`;
-    ctx.font = font(24, 700);
-    const stW = ctx.measureText(statusLabel).width + 44;
-    mhRoundRect(ctx, (W - stW) / 2, nameY + 34, stW, 42, 21);
-    ctx.fillStyle = wins.length ? "#fef08a" : unpaid === 0 ? "#dcfce7" : "#ffe4e6"; ctx.fill();
-    ctx.fillStyle = wins.length ? "#854d0e" : unpaid === 0 ? "#166534" : "#9f1239";
-    ctx.fillText(statusLabel, W / 2, nameY + 56);
+    const statusLabel = wins.length ? "🏆 ถูกรางวัล!" : unpaid === 0 ? "✅ ชำระเงินครบแล้ว" : `⏳ รอชำระเงิน (${nums.length} เบอร์)`;
+    ctx.font = font(26, 700);
+    mhDrawPill(
+        ctx, statusLabel, W / 2, nameY + 62, 28, 48,
+        wins.length ? "#fef08a" : unpaid === 0 ? "#dcfce7" : "#ffe4e6",
+        wins.length ? "#854d0e" : unpaid === 0 ? "#166534" : "#9f1239",
+        cw - 96
+    );
 
-    // 4) รายการเม็ดเบอร์ 3D
-    let y = cy + headerH + 46;
-    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = T.ink; ctx.font = font(30, 700);
-    ctx.fillText(`🎟️ เบอร์ที่ซื้อทั้งหมด (${nums.length} เบอร์)`, P, y);
-    ctx.textAlign = "right"; ctx.fillStyle = T.muted; ctx.font = font(22, 500);
-    ctx.fillText("🟢 จ่ายแล้ว   🔴 ค้างจ่าย" + (wins.length ? "   🟡 ถูกรางวัล" : ""), W - P, y - 2);
-    y += 28;
+    // 4) โซนจำนวนเงินขนาดใหญ่ชัดเจน (Hero Amount Banner)
+    let y = cy + headerH + 28 + Math.round(extraSpace * 0.16);
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.12)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    mhRoundRect(ctx, P, y, innerW, heroAmtH, 30);
+    ctx.fillStyle = T.panel; ctx.fill();
+    ctx.restore();
+    mhRoundRect(ctx, P, y, innerW, heroAmtH, 30);
+    ctx.strokeStyle = T.border; ctx.lineWidth = 2.5; ctx.stroke();
 
-    const totalRowW = Math.min(nums.length, perRow) * chipW + (Math.min(nums.length, perRow) - 1) * gap;
-    const startX = P + Math.max(0, (innerW - totalRowW) / 2);
+    const heroTitle = unpaid > 0 ? "ยอดค้างชำระทั้งหมด" : "ยอดชำระครบแล้วทั้งหมด";
+    const heroVal = unpaid > 0 ? `฿${mhFmt(unpaid)}` : `฿${mhFmt(total)}`;
+    ctx.fillStyle = T.muted; ctx.font = font(28, 700); ctx.textBaseline = "middle";
+    mhDrawText(ctx, heroTitle, W / 2, y + 44, "center", innerW - 40);
+
+    ctx.fillStyle = unpaid > 0 ? (T.dark ? "#fda4af" : "#e11d48") : (T.dark ? "#6ee7b7" : "#15803d");
+    ctx.font = font(96, 900); ctx.textBaseline = "middle";
+    mhDrawText(ctx, heroVal, W / 2, y + 124, "center", innerW - 48);
+
+    // เส้นแบ่ง + สรุป 3 ช่อง (ยอดรวม / จ่ายแล้ว / ค้างจ่าย)
+    ctx.strokeStyle = T.panelStroke; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(P + 28, y + 184); ctx.lineTo(P + innerW - 28, y + 184); ctx.stroke();
+    const colW = innerW / 3;
+    const colsData = [
+        { k: "ยอดรวม", v: `฿${mhFmt(total)}`, c: T.ink },
+        { k: "จ่ายแล้ว", v: `฿${mhFmt(paid)}`, c: T.dark ? "#34d399" : "#15803d" },
+        { k: "ค้างชำระ", v: unpaid > 0 ? `฿${mhFmt(unpaid)}` : "ครบแล้ว", c: unpaid > 0 ? (T.dark ? "#fb7185" : "#e11d48") : (T.dark ? "#34d399" : "#15803d") }
+    ];
+    colsData.forEach((it, idx) => {
+        const mcx = P + colW * idx + colW / 2;
+        ctx.fillStyle = T.muted; ctx.font = font(22, 600); ctx.textBaseline = "middle";
+        mhDrawText(ctx, it.k, mcx, y + 208, "center", colW - 16);
+        ctx.fillStyle = it.c; ctx.font = font(30, 800);
+        mhDrawText(ctx, it.v, mcx, y + 240, "center", colW - 16);
+        if (idx < 2) {
+            ctx.strokeStyle = T.panelStroke; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(P + colW * (idx + 1), y + 194); ctx.lineTo(P + colW * (idx + 1), y + 252); ctx.stroke();
+        }
+    });
+    y += heroAmtH + 34 + Math.round(extraSpace * 0.18);
+
+    // 5) โซนรายการเม็ดเบอร์ 3D (หัวข้อ + คำอธิบายสีอยู่แยกบรรทัด กึ่งกลางเป๊ะ ไม่ตกขอบ)
+    ctx.fillStyle = T.ink; ctx.font = font(34, 800); ctx.textBaseline = "middle";
+    mhDrawText(ctx, `🎟️ เบอร์ที่ซื้อทั้งหมด (${nums.length} เบอร์)`, W / 2, y + 20, "center", innerW);
+    y += 58;
+    ctx.font = font(23, 600);
+    const legendTxt = "🟢 จ่ายแล้ว    ·    🔴 ค้างจ่าย" + (wins.length ? "    ·    🟡 ถูกรางวัล" : "");
+    mhDrawPill(ctx, legendTxt, W / 2, y + 16, 22, 40, T.panel, T.muted, innerW, T.panelStroke);
+    y += 58;
+
     nums.forEach((n, i) => {
         const col = i % perRow, row = Math.floor(i / perRow);
         const rowCount = row === rows - 1 ? (nums.length - row * perRow) : perRow;
@@ -4189,114 +4564,164 @@ async function mhCardCanvas(cust, b) {
         cg.addColorStop(0, isWin ? T.winBg1 : isPaid ? T.paidBg1 : T.unpaidBg1);
         cg.addColorStop(1, isWin ? T.winBg2 : isPaid ? T.paidBg2 : T.unpaidBg2);
         ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.18)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+        ctx.shadowColor = "rgba(0,0,0,0.2)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
         mhRoundRect(ctx, rx, ry, chipW, chipH, 24); ctx.fillStyle = cg; ctx.fill();
         ctx.restore();
-        // ไฮไลต์เงาวาวด้านบนเม็ดเบอร์
-        mhRoundRect(ctx, rx + 8, ry + 5, chipW - 16, 16, 8);
+        mhRoundRect(ctx, rx + 8, ry + 6, chipW - 16, 18, 9);
         ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.fill();
         ctx.fillStyle = isWin ? T.winTxt : isPaid ? T.paidTxt : T.unpaidTxt;
-        ctx.font = font(isWideChip ? 34 : 38, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText((isWin ? "👑" : "") + n, rx + chipW / 2, ry + chipH / 2 + 2);
+        ctx.font = font(isWideChip ? 34 : 42, 800); ctx.textBaseline = "middle";
+        mhDrawText(ctx, (isWin ? "👑" : "") + n, rx + chipW / 2, ry + chipH / 2 + 2, "center", chipW - 14);
     });
-    y += rows * (chipH + gap) + 34;
+    y += rows * (chipH + gap) + 32 + Math.round(extraSpace * 0.22);
 
-    // 5) รอยปรุตั๋ว VIP (Ticket Perforation)
+    // 6) รอยปรุตั๋ว VIP (Ticket Perforation)
     ctx.save();
     ctx.setLineDash([12, 10]); ctx.strokeStyle = T.border2; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(cx + 34, y); ctx.lineTo(cx + cw - 34, y); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = T.bg2;
-    ctx.beginPath(); ctx.arc(cx, y, 22, -Math.PI / 2, Math.PI / 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx + cw, y, 22, Math.PI / 2, Math.PI * 1.5); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, y, 24, -Math.PI / 2, Math.PI / 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + cw, y, 24, Math.PI / 2, Math.PI * 1.5); ctx.fill();
     ctx.restore();
-    y += 42;
-
-    // 6) กล่องสรุปยอดเงิน
-    mhRoundRect(ctx, P, y, innerW, 156, 26);
-    ctx.fillStyle = T.panel; ctx.fill();
-    ctx.strokeStyle = T.panelStroke; ctx.lineWidth = 2; ctx.stroke();
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left"; ctx.fillStyle = T.muted; ctx.font = font(28, 600);
-    ctx.fillText("ยอดรวมทั้งหมด", P + 32, y + 52);
-    ctx.fillText(unpaid > 0 ? "ยอดค้างชำระ" : "สถานะการชำระเงิน", P + 32, y + 112);
-    ctx.textAlign = "right"; ctx.fillStyle = T.ink; ctx.font = font(46, 800);
-    ctx.fillText(`฿${mhFmt(total)}`, W - P - 32, y + 52);
-    ctx.fillStyle = unpaid > 0 ? "#fb7185" : "#22c55e"; ctx.font = font(34, 800);
-    ctx.fillText(unpaid > 0 ? `฿${mhFmt(unpaid)}` : "✅ จ่ายครบแล้ว", W - P - 32, y + 112);
-    y += 186;
+    y += 42 + Math.round(extraSpace * 0.16);
 
     // 7) กล่องผู้ถูกรางวัล (ถ้ามี)
     if (wins.length) {
-        const wbH = 88 + wins.length * 52;
+        const wbH = 92 + wins.length * 54;
         const wg = ctx.createLinearGradient(P, y, W - P, y + wbH);
         wg.addColorStop(0, "#fef08a"); wg.addColorStop(1, "#f59e0b");
         mhRoundRect(ctx, P, y, innerW, wbH, 26); ctx.fillStyle = wg; ctx.fill();
-        ctx.textAlign = "left"; ctx.fillStyle = "#451a03"; ctx.font = font(32, 800);
-        ctx.fillText(`🏆 ยินดีด้วย! ถูกรางวัล (บน ${r.top || "-"} · ล่าง ${r.bottom || "-"})`, P + 30, y + 46);
+        ctx.fillStyle = "#451a03"; ctx.font = font(32, 800); ctx.textBaseline = "middle";
+        mhDrawText(ctx, `🏆 ยินดีด้วย! ถูกรางวัล (บน ${r.top || "-"} · ล่าง ${r.bottom || "-"})`, W / 2, y + 46, "center", innerW - 44);
         ctx.font = font(28, 700);
         wins.forEach((w, idx) => {
-            ctx.fillText(`✨ เบอร์ ${w.num} ถูก${w.kind}  รับรางวัล ฿${mhFmt(w.pay)}`, P + 36, y + 96 + idx * 50);
+            mhDrawText(ctx, `✨ เบอร์ ${w.num} ถูก${w.kind}  รับรางวัล ฿${mhFmt(w.pay)}`, W / 2, y + 98 + idx * 52, "center", innerW - 44);
         });
         y += wbH + 28;
     }
 
     // 8) โซนผู้รับเงิน / QR Code ชัดเจนสแกนง่าย
     if (b.sellerInfo?.text || qr) {
-        mhRoundRect(ctx, P, y, innerW, sellerBlockH - 26, 26);
+        const boxH = sellerBlockH - 18;
+        mhRoundRect(ctx, P, y, innerW, boxH, 28);
         ctx.fillStyle = T.panel; ctx.fill();
         ctx.strokeStyle = T.panelStroke; ctx.lineWidth = 2; ctx.stroke();
-        let tx = P + 30;
+        const hasText = sellerLines.length > 0;
+        let tx = P + 34;
         if (qr) {
-            const qx = P + 24, qy = y + 20, qs = 232;
+            const qs = 250;
+            const qx = hasText ? (P + 26) : (W - qs) / 2;
+            const qy = y + 24;
             ctx.save();
-            ctx.shadowColor = "rgba(0,0,0,0.16)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
-            mhRoundRect(ctx, qx, qy, qs, qs, 20); ctx.fillStyle = "#ffffff"; ctx.fill();
+            ctx.shadowColor = "rgba(0,0,0,0.18)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+            mhRoundRect(ctx, qx, qy, qs, qs, 22); ctx.fillStyle = "#ffffff"; ctx.fill();
             ctx.restore();
-            const pad = 12, sc = Math.min((qs - pad * 2) / qr.width, (qs - pad * 2) / qr.height);
+            const pad = 14, sc = Math.min((qs - pad * 2) / qr.width, (qs - pad * 2) / qr.height);
             const dw = qr.width * sc, dh = qr.height * sc;
             ctx.drawImage(qr, qx + (qs - dw) / 2, qy + (qs - dh) / 2, dw, dh);
-            ctx.textAlign = "center"; ctx.fillStyle = T.muted; ctx.font = font(20, 600);
-            ctx.fillText("สแกน QR ชำระเงิน", qx + qs / 2, qy + qs + 24);
-            tx = qx + qs + 30;
+            ctx.fillStyle = T.muted; ctx.font = font(22, 700); ctx.textBaseline = "middle";
+            mhDrawText(ctx, "สแกน QR ชำระเงิน", qx + qs / 2, qy + qs + 28, "center", qs + 20);
+            tx = qx + qs + 32;
         }
-        ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-        ctx.fillStyle = T.accent; ctx.font = font(24, 700);
-        ctx.fillText("💳 ช่องทางชำระเงิน / ผู้รับเงิน", tx, y + 52);
-        ctx.fillStyle = T.dark ? "#fff8e7" : (b.sellerInfo?.color || T.ink);
-        ctx.font = font(30, 600);
-        sellerLines.forEach((l, i) => ctx.fillText(l, tx, y + 100 + i * 44));
+        if (hasText) {
+            ctx.textBaseline = "alphabetic";
+            ctx.fillStyle = T.accent; ctx.font = font(26, 800);
+            mhDrawText(ctx, "💳 ช่องทางชำระเงิน / ผู้รับเงิน", tx, y + 60, "left", (P + innerW - 24) - tx);
+            ctx.fillStyle = T.dark ? "#fff8e7" : (b.sellerInfo?.color || T.ink);
+            ctx.font = font(30, 600);
+            sellerLines.forEach((l, i) => mhDrawText(ctx, l, tx, y + 110 + i * 46, "left", (P + innerW - 24) - tx));
+        }
         y += sellerBlockH;
     }
 
-    // 9) ข้อความท้ายการ์ด (ตั้งเองได้!)
+    // 9) ข้อความท้ายการ์ด (จัดกึ่งกลางเป๊ะ)
     const footerTxt = (b.settings?.cardFooter || "").trim() || "ขอบคุณที่อุดหนุน 🙏 · มหาเฮง 999";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillStyle = T.muted; ctx.font = font(26, 600);
-    ctx.fillText(footerTxt, W / 2, cy + ch - 46, cw - 80);
+    ctx.strokeStyle = T.border2; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(P + 60, cy + ch - 96); ctx.lineTo(W - P - 60, cy + ch - 96); ctx.stroke();
+    ctx.fillStyle = T.muted; ctx.font = font(28, 700); ctx.textBaseline = "middle";
+    mhDrawText(ctx, footerTxt, W / 2, cy + ch - 52, "center", cw - 90);
     return c;
 }
-async function saveCustomerCardImage() {
+
+const VIP_PREV = { blob: null, url: null, name: "", cust: null, busy: false };
+function closeVipPreview() {
+    document.getElementById("vipPreviewModal").style.display = "none";
+    if (VIP_PREV.url) { URL.revokeObjectURL(VIP_PREV.url); VIP_PREV.url = null; }
+    VIP_PREV.blob = null;
+}
+function syncVipPreviewThemes() {
+    const cur = currentCardThemeKey();
+    document.querySelectorAll("#vipPrevThemes .ct-pill").forEach(btn => btn.classList.toggle("on", btn.dataset.ct === cur));
+}
+async function renderVipPreview() {
     const cust = summaryCustomers?.[currentSlideIndex], b = boards[currentBoardIdx];
     if (!cust || !b) return;
-    const btn = document.getElementById("btnCardImg"); btn.disabled = true; btn.innerText = "⏳ กำลังสร้างการ์ด VIP...";
+    VIP_PREV.busy = true;
+    VIP_PREV.cust = cust;
+    syncVipPreviewThemes();
+    const stage = document.getElementById("vipPrevStage");
+    const bShare = document.getElementById("btnVipShare");
+    const bSave = document.getElementById("btnVipDownload");
+    if (bShare) bShare.disabled = true;
+    if (bSave) bSave.disabled = true;
+    if (stage) stage.innerHTML = `<div class="vip-prev-loading">⏳ กำลังสร้างการ์ด VIP แนวตั้งของ ${escH(cust.name)}...</div>`;
     try {
         try { await document.fonts.ready; } catch (e) {}
         const c = await mhCardCanvas(cust, b);
         const blob = await new Promise(res => c.toBlob(res, "image/png"));
-        const safeName = `การ์ด-${cust.name}.png`.replace(/[\\/:*?"<>|]/g, "");
-        const file = new File([blob], safeName, { type: "image/png" });
-        window.__mhLastCard = c.toDataURL("image/png").length;
-        if (mhIsMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file], title: `การ์ดของ ${cust.name}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+        if (!blob) throw new Error("สร้างไฟล์ภาพไม่สำเร็จ");
+        if (VIP_PREV.url) URL.revokeObjectURL(VIP_PREV.url);
+        VIP_PREV.blob = blob;
+        VIP_PREV.url = URL.createObjectURL(blob);
+        VIP_PREV.name = `การ์ดVIP-${cust.name}.png`.replace(/[\\/:*?"<>|]/g, "");
+        window.__mhLastCard = blob.size;
+        if (stage) {
+            stage.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = VIP_PREV.url;
+            img.alt = `การ์ด VIP ${cust.name}`;
+            stage.appendChild(img);
         }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = safeName;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-        mhToast("📸 บันทึกการ์ด VIP เรียบร้อยแล้ว!");
-    } catch (e) { alert("สร้างรูปไม่สำเร็จ: " + (e.message || e)); }
-    finally { btn.disabled = false; btn.innerText = "📸 บันทึกการ์ด VIP"; }
+        if (bShare) bShare.disabled = false;
+        if (bSave) bSave.disabled = false;
+    } catch (e) {
+        if (stage) stage.innerHTML = `<div class="vip-prev-loading" style="color:#fda4af;">❌ สร้างรูปไม่สำเร็จ: ${escH(e.message || e)}</div>`;
+    } finally { VIP_PREV.busy = false; }
+}
+async function saveCustomerCardImage() {
+    const cust = summaryCustomers?.[currentSlideIndex], b = boards[currentBoardIdx];
+    if (!cust || !b) return;
+    const title = document.getElementById("vipPrevTitle");
+    if (title) title.innerText = `👑 พรีวิวการ์ด VIP · ${cust.name}`;
+    document.getElementById("vipPreviewModal").style.display = "flex";
+    await renderVipPreview();
+}
+async function pickVipPreviewTheme(key) {
+    if (VIP_PREV.busy) return;
+    pickCardTheme(key);
+    await renderVipPreview();
+}
+async function shareVipPreviewCard() {
+    if (!VIP_PREV.blob) return;
+    const file = new File([VIP_PREV.blob], VIP_PREV.name || "vip-card.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+            await navigator.share({ files: [file], title: `การ์ด VIP · ${VIP_PREV.cust?.name || ""}` });
+            mhToast("📤 ส่งการ์ด VIP เรียบร้อย!");
+            return;
+        } catch (e) { if (e.name === "AbortError") return; }
+    }
+    downloadVipPreviewCard();
+    mhToast("💾 อุปกรณ์นี้ไม่รองรับปุ่มแชร์ตรง บันทึกรูปลงเครื่องให้แล้วครับ");
+}
+function downloadVipPreviewCard() {
+    if (!VIP_PREV.blob || !VIP_PREV.url) return;
+    const a = document.createElement("a");
+    a.href = VIP_PREV.url;
+    a.download = VIP_PREV.name || "vip-card.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    mhToast("📸 บันทึกการ์ด VIP ลงเครื่องแล้ว!");
 }
 async function copyCustomerSummaryText() {
     const cust = summaryCustomers?.[currentSlideIndex], b = boards[currentBoardIdx];
